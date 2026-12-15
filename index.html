@@ -1,0 +1,3635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manjar-Soft | Gestión de Panadería</title>
+
+  <!-- Tipografía Poppins desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO (Paleta Azul, Beige y Acentos en Gris)
+       ========================================================================== */
+    :root {
+      /* Fondos beige cálidos */
+      --beige-fondo: #F6F1E7;
+      --beige-suave: #EFE7D8;
+      --beige-tarjeta: #FFFDF9;
+      --beige-borde: #E4DAC8;
+
+      /* Gama de azules profesionales */
+      --azul-primario: #1E3A5F;
+      --azul-medio: #2B547E;
+      --azul-acento: #3B73A8;
+      --azul-suave: #EBF2F8;
+      --azul-borde: #C5D8EA;
+
+      /* Acentos en gris para resaltar datos importantes y jerarquía */
+      --gris-oscuro: #1F2937;
+      --gris-dato: #374151;
+      --gris-medio: #64748B;
+      --gris-suave: #94A3B8;
+      --gris-fondo: #F1F5F9;
+      --gris-borde: #CBD5E1;
+
+      /* Estados semánticos armonizados */
+      --estado-recibido-bg: #EBF2F8;
+      --estado-recibido-fg: #1E3A5F;
+      --estado-preparacion-bg: #FEF3C7;
+      --estado-preparacion-fg: #92400E;
+      --estado-listo-bg: #DCFCE7;
+      --estado-listo-fg: #166534;
+      --estado-entregado-bg: #E2E8F0;
+      --estado-entregado-fg: #334155;
+      --peligro-bg: #FEE2E2;
+      --peligro-fg: #B91C1C;
+      --whatsapp: #16A34A;
+      --whatsapp-hover: #15803D;
+
+      /* Sombras, radios y espaciados */
+      --radio-sm: 10px;
+      --radio-md: 16px;
+      --radio-lg: 22px;
+      --sombra-suave: 0 4px 14px rgba(30, 58, 95, 0.07);
+      --sombra-media: 0 8px 24px rgba(30, 58, 95, 0.12);
+      --sombra-nav: 0 -4px 18px rgba(30, 58, 95, 0.09);
+      --transicion: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      --alto-nav-movil: 70px;
+    }
+
+    /* ==========================================================================
+       2. REINICIO Y ESTILOS BASE (Enfoque Mobile-First)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--beige-fondo);
+      color: var(--gris-oscuro);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: calc(var(--alto-nav-movil) + 20px);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       3. CABECERA SUPERIOR Y ESTRUCTURA PRINCIPAL
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--azul-primario) 0%, var(--azul-medio) 100%);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      box-shadow: var(--sombra-media);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--beige-fondo);
+      color: var(--azul-primario);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--beige-suave);
+      opacity: 0.92;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--beige-fondo);
+      color: var(--azul-primario);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 8px 13px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      transition: transform var(--transicion), background-color var(--transicion);
+      flex-shrink: 0;
+    }
+
+    .header-action:hover {
+      background-color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .header-action:active {
+      transform: scale(0.97);
+    }
+
+    /* Contenedor principal */
+    .app-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .vista {
+      display: none;
+      animation: fadeVista 0.25s ease-out;
+    }
+
+    .vista.activa {
+      display: block;
+    }
+
+    @keyframes fadeVista {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       4. COMPONENTES REUTILIZABLES (Tarjetas, Títulos, Botones, Badges)
+       ========================================================================== */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--azul-primario);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 0.8rem;
+      color: var(--gris-medio);
+    }
+
+    .card {
+      background-color: var(--beige-tarjeta);
+      border: 1px solid var(--beige-borde);
+      border-radius: var(--radio-md);
+      padding: 16px;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .card + .card {
+      margin-top: 12px;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radio-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all var(--transicion);
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--azul-primario);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--azul-medio);
+    }
+
+    .btn-secondary {
+      background-color: var(--beige-suave);
+      color: var(--azul-primario);
+      border: 1px solid var(--beige-borde);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--beige-borde);
+    }
+
+    .btn-slate {
+      background-color: var(--gris-fondo);
+      color: var(--gris-dato);
+      border: 1px solid var(--gris-borde);
+    }
+
+    .btn-slate:hover {
+      background-color: var(--gris-borde);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: #FFFFFF;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .btn-danger {
+      background-color: var(--peligro-bg);
+      color: var(--peligro-fg);
+    }
+
+    .btn-danger:hover {
+      background-color: #FECACA;
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--gris-fondo);
+      color: var(--gris-dato);
+      border: 1px solid var(--gris-borde);
+      transition: all var(--transicion);
+    }
+
+    .btn-icon:hover {
+      background-color: var(--azul-suave);
+      color: var(--azul-primario);
+      border-color: var(--azul-borde);
+    }
+
+    .btn-icon.danger:hover {
+      background-color: var(--peligro-bg);
+      color: var(--peligro-fg);
+      border-color: #FCA5A5;
+    }
+
+    /* Resaltado de datos importantes con acentos en gris */
+    .dato-resaltado {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--gris-fondo);
+      color: var(--gris-dato);
+      border: 1px solid var(--gris-borde);
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .monto-destacado {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--azul-primario);
+      background-color: var(--gris-fondo);
+      border: 1px solid var(--gris-borde);
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Badges de estado */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-recibido {
+      background-color: var(--estado-recibido-bg);
+      color: var(--estado-recibido-fg);
+    }
+
+    .badge-en_preparacion {
+      background-color: var(--estado-preparacion-bg);
+      color: var(--estado-preparacion-fg);
+    }
+
+    .badge-listo {
+      background-color: var(--estado-listo-bg);
+      color: var(--estado-listo-fg);
+    }
+
+    .badge-entregado {
+      background-color: var(--estado-entregado-bg);
+      color: var(--estado-entregado-fg);
+    }
+
+    .badge-alerta {
+      background-color: var(--peligro-bg);
+      color: var(--peligro-fg);
+    }
+
+    /* ==========================================================================
+       5. ANIMACIONES PARA PEDIDOS NUEVOS Y CAMBIOS DE ESTADO
+       ========================================================================== */
+    @keyframes pedidoRecibidoAnim {
+      0% {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.96);
+        box-shadow: 0 0 0 0 rgba(59, 115, 168, 0.45);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(2px) scale(1.015);
+        box-shadow: 0 0 0 8px rgba(59, 115, 168, 0.16);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        box-shadow: var(--sombra-suave);
+      }
+    }
+
+    @keyframes cambioEstadoCardAnim {
+      0% {
+        transform: scale(1);
+        box-shadow: var(--sombra-suave);
+      }
+      35% {
+        transform: scale(1.018);
+        box-shadow: 0 0 0 5px rgba(43, 84, 126, 0.22);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: var(--sombra-suave);
+      }
+    }
+
+    @keyframes badgePopAnim {
+      0% {
+        transform: scale(0.75);
+        opacity: 0.4;
+      }
+      60% {
+        transform: scale(1.12);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .anim-pedido-nuevo {
+      animation: pedidoRecibidoAnim 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-cambio-estado {
+      animation: cambioEstadoCardAnim 0.55s ease-out forwards;
+    }
+
+    .anim-cambio-estado .badge {
+      animation: badgePopAnim 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* ==========================================================================
+       6. PANEL PRINCIPAL (DASHBOARD)
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background-color: var(--beige-tarjeta);
+      border: 1px solid var(--beige-borde);
+      border-radius: var(--radio-md);
+      padding: 14px 16px;
+      box-shadow: var(--sombra-suave);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background-color: var(--azul-primario);
+    }
+
+    .kpi-card.kpi-preparacion::before {
+      background-color: #D97706;
+    }
+
+    .kpi-card.kpi-listo::before {
+      background-color: var(--whatsapp);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--gris-medio);
+      margin-bottom: 2px;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--azul-primario);
+      line-height: 1.15;
+    }
+
+    .kpi-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--gris-fondo);
+      color: var(--gris-dato);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .resumen-gris-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .resumen-gris-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .resumen-gris-grid .mini-stat:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    .mini-stat {
+      background-color: var(--gris-fondo);
+      border: 1px solid var(--gris-borde);
+      border-radius: var(--radio-sm);
+      padding: 10px 12px;
+    }
+
+    .mini-stat-label {
+      font-size: 0.72rem;
+      color: var(--gris-medio);
+      font-weight: 500;
+    }
+
+    .mini-stat-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gris-dato);
+      margin-top: 2px;
+    }
+
+    .dashboard-panels {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .dashboard-panels {
+        grid-template-columns: 1.25fr 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       7. CONTROLES DE BÚSQUEDA, FILTROS Y LISTADOS
+       ========================================================================== */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .toolbar-row {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gris-medio);
+      pointer-events: none;
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--beige-borde);
+      border-radius: var(--radio-sm);
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: var(--gris-oscuro);
+      transition: border-color var(--transicion), box-shadow var(--transicion);
+    }
+
+    .search-box .input-control {
+      padding-left: 38px;
+    }
+
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: none;
+      border-color: var(--azul-acento);
+      box-shadow: 0 0 0 3px rgba(59, 115, 168, 0.15);
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--beige-suave);
+      color: var(--gris-dato);
+      border: 1px solid var(--beige-borde);
+      font-size: 0.78rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all var(--transicion);
+    }
+
+    .chip.activo {
+      background-color: var(--azul-primario);
+      color: #FFFFFF;
+      border-color: var(--azul-primario);
+    }
+
+    /* ==========================================================================
+       8. TARJETAS DE PEDIDOS, PRODUCTOS Y CLIENTES
+       ========================================================================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .cards-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Tarjeta de pedido */
+    .order-card {
+      background-color: var(--beige-tarjeta);
+      border: 1px solid var(--beige-borde);
+      border-radius: var(--radio-md);
+      padding: 15px;
+      box-shadow: var(--sombra-suave);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .order-num {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--azul-primario);
+    }
+
+    .order-date {
+      font-size: 0.75rem;
+      color: var(--gris-medio);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .order-client {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: var(--beige-fondo);
+      border-radius: var(--radio-sm);
+    }
+
+    .order-client-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--gris-oscuro);
+    }
+
+    .order-client-phone {
+      font-size: 0.74rem;
+      color: var(--gris-medio);
+    }
+
+    .order-detail {
+      font-size: 0.82rem;
+      color: var(--gris-dato);
+      background-color: #FFFFFF;
+      border: 1px solid var(--beige-borde);
+      border-radius: var(--radio-sm);
+      padding: 9px 11px;
+    }
+
+    .order-detail ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .order-detail li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .order-notes {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--beige-borde);
+      font-size: 0.76rem;
+      color: var(--gris-medio);
+    }
+
+    .order-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .order-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .order-actions .btn-grow {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    /* Tarjeta de producto e inventario */
+    .product-card {
+      background-color: var(--beige-tarjeta);
+      border: 1px solid var(--beige-borde);
+      border-radius: var(--radio-md);
+      padding: 14px;
+      box-shadow: var(--sombra-suave);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-head {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .product-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      background-color: var(--beige-suave);
+      border: 1px solid var(--beige-borde);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .product-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--azul-primario);
+    }
+
+    .product-desc {
+      font-size: 0.78rem;
+      color: var(--gris-medio);
+      margin-top: 3px;
+    }
+
+    .stock-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background-color: var(--gris-fondo);
+      border: 1px solid var(--gris-borde);
+      border-radius: var(--radio-sm);
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .stock-metric-label {
+      font-size: 0.68rem;
+      color: var(--gris-medio);
+    }
+
+    .stock-metric-val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gris-dato);
+    }
+
+    .stock-metric-val.bajo {
+      color: var(--peligro-fg);
+    }
+
+    .stock-bar-wrap {
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--beige-suave);
+      overflow: hidden;
+    }
+
+    .stock-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--azul-acento);
+      transition: width 0.35s ease;
+    }
+
+    .stock-bar-fill.bajo {
+      background-color: #DC2626;
+    }
+
+    /* Tarjeta de cliente */
+    .client-card {
+      background-color: var(--beige-tarjeta);
+      border: 1px solid var(--beige-borde);
+      border-radius: var(--radio-md);
+      padding: 14px;
+      box-shadow: var(--sombra-suave);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .client-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background-color: var(--azul-primario);
+      color: var(--beige-fondo);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .client-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .client-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--azul-primario);
+    }
+
+    .client-phone {
+      font-size: 0.8rem;
+      color: var(--gris-dato);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .client-notes {
+      font-size: 0.77rem;
+      color: var(--gris-medio);
+      margin-top: 5px;
+      background-color: var(--beige-fondo);
+      padding: 6px 9px;
+      border-radius: 8px;
+    }
+
+    .client-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Movimientos de inventario */
+    .mov-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--beige-borde);
+    }
+
+    .mov-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .mov-qty {
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .mov-qty.entrada {
+      background-color: var(--estado-listo-bg);
+      color: var(--estado-listo-fg);
+    }
+
+    .mov-qty.salida {
+      background-color: var(--peligro-bg);
+      color: var(--peligro-fg);
+    }
+
+    /* ==========================================================================
+       9. NAVEGACIÓN INFERIOR TIPO APP MÓVIL Y ESCRITORIO
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--alto-nav-movil);
+      background-color: var(--beige-tarjeta);
+      border-top: 1px solid var(--beige-borde);
+      box-shadow: var(--sombra-nav);
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px env(safe-area-inset-bottom, 6px);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--gris-medio);
+      font-size: 0.68rem;
+      font-weight: 500;
+      border-radius: 12px;
+      transition: all var(--transicion);
+      position: relative;
+    }
+
+    .nav-btn.activo {
+      color: var(--azul-primario);
+      font-weight: 700;
+      background-color: var(--azul-suave);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 18px);
+      background-color: var(--azul-primario);
+      color: #FFFFFF;
+      font-size: 0.62rem;
+      font-weight: 700;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    @media (min-width: 900px) {
+      .bottom-nav {
+        max-width: 680px;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 14px;
+        border-radius: 20px;
+        border: 1px solid var(--beige-borde);
+        height: 66px;
+        padding: 6px 10px;
+      }
+
+      body {
+        padding-bottom: 100px;
+      }
+    }
+
+    /* ==========================================================================
+       10. MODALES, FORMULARIOS Y VALIDACIÓN
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.54);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.abierto {
+      display: flex;
+      animation: fadeBackdrop 0.2s ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 18px;
+      }
+    }
+
+    @keyframes fadeBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      background-color: var(--beige-tarjeta);
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideModal 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .modal-dialog {
+        border-radius: var(--radio-lg);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      }
+    }
+
+    @keyframes slideModal {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      padding: 16px 18px;
+      background-color: var(--beige-fondo);
+      border-bottom: 1px solid var(--beige-borde);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--azul-primario);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      background-color: var(--beige-fondo);
+      border-top: 1px solid var(--beige-borde);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-row-phone {
+      display: grid;
+      grid-template-columns: 125px 1fr;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--gris-dato);
+    }
+
+    .form-error {
+      font-size: 0.74rem;
+      color: var(--peligro-fg);
+      font-weight: 500;
+      display: none;
+    }
+
+    .form-group.con-error .input-control,
+    .form-group.con-error .select-control,
+    .form-group.con-error .textarea-control {
+      border-color: #DC2626;
+      background-color: #FEF2F2;
+    }
+
+    .form-group.con-error .form-error {
+      display: block;
+    }
+
+    /* Selector de ilustraciones SVG en producto */
+    .ilustracion-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+
+    .ilustracion-opt {
+      border: 2px solid var(--beige-borde);
+      background-color: var(--beige-fondo);
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transicion);
+    }
+
+    .ilustracion-opt.seleccionada {
+      border-color: var(--azul-primario);
+      background-color: var(--azul-suave);
+      box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.16);
+    }
+
+    /* Líneas de pedido en el modal */
+    .order-items-builder {
+      background-color: var(--beige-fondo);
+      border: 1px solid var(--beige-borde);
+      border-radius: var(--radio-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .order-line-row {
+      display: grid;
+      grid-template-columns: 1fr 78px 34px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .order-total-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background-color: var(--azul-suave);
+      border: 1px solid var(--azul-borde);
+      border-radius: var(--radio-sm);
+      color: var(--azul-primario);
+      font-weight: 700;
+    }
+
+    /* Sub-pestañas internas (Catálogo / Movimientos) */
+    .subtabs {
+      display: inline-flex;
+      background-color: var(--beige-suave);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--beige-borde);
+      margin-bottom: 14px;
+    }
+
+    .subtab-btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gris-medio);
+      transition: all var(--transicion);
+    }
+
+    .subtab-btn.activo {
+      background-color: var(--azul-primario);
+      color: #FFFFFF;
+    }
+
+    /* Estado vacío */
+    .empty-state {
+      text-align: center;
+      padding: 28px 18px;
+      color: var(--gris-medio);
+      background-color: var(--beige-tarjeta);
+      border: 1.5px dashed var(--beige-borde);
+      border-radius: var(--radio-md);
+    }
+
+    .empty-state p {
+      font-size: 0.86rem;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* Toast de notificación */
+    .toast-container {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(100% - 32px);
+      max-width: 420px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background-color: var(--azul-primario);
+      color: #FFFFFF;
+      padding: 11px 15px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      box-shadow: var(--sombra-media);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      animation: fadeToast 0.25s ease-out;
+    }
+
+    .toast.exito {
+      background-color: #166534;
+    }
+
+    .toast.alerta {
+      background-color: #92400E;
+    }
+
+    @keyframes fadeToast {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       CABECERA SUPERIOR
+       ====================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <!-- Icono SVG artesanal de pan / espiga -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14c0-4.5 3.6-8 8-8s8 3.5 8 8v2a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-2z"/>
+            <path d="M9 7l1.5 3.5"/>
+            <path d="M12 6l1 4"/>
+            <path d="M15 7l-1 3.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title" id="header-tienda">Manjar-Soft</div>
+          <div class="brand-subtitle" id="header-dueno">Propietario: Sin definir</div>
+        </div>
+      </div>
+
+      <button type="button" class="header-action" id="btn-header-nuevo-pedido">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Nuevo pedido</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Notificaciones flotantes -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       CONTENIDO PRINCIPAL POR VISTAS
+       ====================================================================== -->
+  <main class="app-main">
+
+    <!-- VISTA 1: PANEL PRINCIPAL -->
+    <section id="vista-panel" class="vista activa" aria-label="Panel principal">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Panel Principal</h1>
+          <p class="section-subtitle" id="panel-fecha-hoy">Resumen operativo del día</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-panel-cargar-ejemplo">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Cargar datos de ejemplo
+        </button>
+      </div>
+
+      <!-- Indicadores principales de pedidos -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Pedidos nuevos</div>
+            <div class="kpi-value" id="kpi-nuevos">0</div>
+          </div>
+          <div class="kpi-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="18" x2="12" y2="12"/>
+              <line x1="9" y1="15" x2="15" y2="15"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-preparacion">
+          <div>
+            <div class="kpi-label">En preparación</div>
+            <div class="kpi-value" id="kpi-preparacion">0</div>
+          </div>
+          <div class="kpi-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-listo">
+          <div>
+            <div class="kpi-label">En espera de retiro</div>
+            <div class="kpi-value" id="kpi-listos">0</div>
+          </div>
+          <div class="kpi-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Datos secundarios resaltados en gris -->
+      <div class="resumen-gris-grid">
+        <div class="mini-stat">
+          <div class="mini-stat-label">Pedidos entregados</div>
+          <div class="mini-stat-value" id="stat-entregados">0</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">Total facturado</div>
+          <div class="mini-stat-value" id="stat-facturado">0.00</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">Alertas de inventario</div>
+          <div class="mini-stat-value" id="stat-alertas">0 productos</div>
+        </div>
+      </div>
+
+      <!-- Secciones accionables del panel -->
+      <div class="dashboard-panels">
+        <div class="card">
+          <div class="section-head" style="margin-bottom: 10px;">
+            <h2 class="section-title" style="font-size: 0.98rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              Listos para avisar por WhatsApp
+            </h2>
+            <button type="button" class="btn btn-slate btn-sm" data-ir-vista="pedidos">Ver todos</button>
+          </div>
+          <div id="panel-lista-listos"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head" style="margin-bottom: 10px;">
+            <h2 class="section-title" style="font-size: 0.98rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              Alertas de inventario y reorden
+            </h2>
+            <button type="button" class="btn btn-slate btn-sm" data-ir-vista="productos">Ir a stock</button>
+          </div>
+          <div id="panel-lista-alertas"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: PEDIDOS -->
+    <section id="vista-pedidos" class="vista" aria-label="Gestión de pedidos">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Pedidos</h1>
+          <p class="section-subtitle">Control de órdenes y avisos de retiro</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-nuevo-pedido">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Nuevo pedido
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar toolbar-row" style="margin-bottom: 0;">
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="input-control" id="buscar-pedidos" placeholder="Buscar por # orden o cliente..." />
+          </div>
+          <select class="select-control" id="orden-pedidos" style="max-width: 240px;" aria-label="Ordenar pedidos">
+            <option value="fecha_desc">Ordenar: Fecha (más recientes)</option>
+            <option value="fecha_asc">Ordenar: Fecha (más antiguas)</option>
+            <option value="estado">Ordenar: Por estado</option>
+          </select>
+        </div>
+
+        <div class="filter-chips" id="filtros-estado-pedidos">
+          <button type="button" class="chip activo" data-estado="todos">Todos</button>
+          <button type="button" class="chip" data-estado="recibido">Recibido</button>
+          <button type="button" class="chip" data-estado="en_preparacion">En preparación</button>
+          <button type="button" class="chip" data-estado="listo">Listo para entregar</button>
+          <button type="button" class="chip" data-estado="entregado">Entregado</button>
+        </div>
+      </div>
+
+      <div class="cards-grid cols-2" id="lista-pedidos"></div>
+    </section>
+
+    <!-- VISTA 3: CATÁLOGO E INVENTARIO -->
+    <section id="vista-productos" class="vista" aria-label="Catálogo e inventario">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Catálogo e Inventario</h1>
+          <p class="section-subtitle">Productos, existencias, alertas y movimientos</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-nuevo-producto">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Nuevo producto
+        </button>
+      </div>
+
+      <div class="subtabs">
+        <button type="button" class="subtab-btn activo" data-subtab="catalogo">Productos y Stock</button>
+        <button type="button" class="subtab-btn" data-subtab="movimientos">Movimientos</button>
+      </div>
+
+      <!-- Subvista: Catálogo -->
+      <div id="subvista-catalogo">
+        <div class="toolbar">
+          <div class="toolbar toolbar-row" style="margin-bottom: 0;">
+            <div class="search-box">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" class="input-control" id="buscar-productos" placeholder="Buscar producto o descripción..." />
+            </div>
+            <div class="filter-chips" id="filtros-stock-productos">
+              <button type="button" class="chip activo" data-stock="todos">Todos</button>
+              <button type="button" class="chip" data-stock="bajo">Stock bajo / Reorden</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid cols-2" id="lista-productos"></div>
+      </div>
+
+      <!-- Subvista: Movimientos de inventario -->
+      <div id="subvista-movimientos" style="display: none;">
+        <div class="card">
+          <div class="section-head" style="margin-bottom: 8px;">
+            <h2 class="section-title" style="font-size: 0.96rem;">Historial de movimientos</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-registrar-movimiento">+ Movimiento</button>
+          </div>
+          <div id="lista-movimientos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: CLIENTES -->
+    <section id="vista-clientes" class="vista" aria-label="Gestión de clientes">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Clientes</h1>
+          <p class="section-subtitle">Directorio con prefijo de país y notas</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-nuevo-cliente">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Nuevo cliente
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" class="input-control" id="buscar-clientes" placeholder="Buscar cliente por nombre..." />
+        </div>
+      </div>
+
+      <div class="cards-grid cols-2" id="lista-clientes"></div>
+    </section>
+
+    <!-- VISTA 5: CONFIGURACIÓN Y RESPALDO -->
+    <section id="vista-config" class="vista" aria-label="Configuración y respaldo">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Configuración y Respaldo</h1>
+          <p class="section-subtitle">Datos de la panadería, moneda y copia JSON</p>
+        </div>
+      </div>
+
+      <div class="cards-grid cols-2">
+        <!-- Formulario de configuración -->
+        <div class="card">
+          <h2 class="section-title" style="font-size: 0.98rem; margin-bottom: 12px;">Datos de la panadería</h2>
+          <form id="form-config" novalidate style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="form-group" id="fg-cfg-tienda">
+              <label class="form-label" for="cfg-tienda">Nombre de la tienda *</label>
+              <input type="text" class="input-control" id="cfg-tienda" placeholder="Ej. Panadería Manjar Artesanal" />
+              <span class="form-error">Ingresa el nombre de la tienda.</span>
+            </div>
+
+            <div class="form-group" id="fg-cfg-dueno">
+              <label class="form-label" for="cfg-dueno">Nombre del dueño *</label>
+              <input type="text" class="input-control" id="cfg-dueno" placeholder="Ej. Elena Morales" />
+              <span class="form-error">Ingresa el nombre del dueño.</span>
+            </div>
+
+            <div class="form-group" id="fg-cfg-moneda">
+              <label class="form-label" for="cfg-moneda">Moneda *</label>
+              <select class="select-control" id="cfg-moneda">
+                <option value="$">$ (Dólar / Peso)</option>
+                <option value="₡">₡ (Colón costarricense)</option>
+                <option value="Q">Q (Quetzal guatemalteco)</option>
+                <option value="L">L (Lempira hondureño)</option>
+                <option value="S/">S/ (Sol peruano)</option>
+                <option value="€">€ (Euro)</option>
+                <option value="otra">Otra moneda...</option>
+              </select>
+              <input type="text" class="input-control" id="cfg-moneda-otra" maxlength="6" placeholder="Ej. Bs, R$, £" style="display:none; margin-top:6px;" />
+              <span class="form-error">Selecciona o escribe un símbolo de moneda válido.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17 21 17 13 7 13 7 21"/>
+                <polyline points="7 3 7 8 15 8"/>
+              </svg>
+              Guardar configuración
+            </button>
+          </form>
+        </div>
+
+        <!-- Copia de seguridad y datos de prueba -->
+        <div class="card" style="display: flex; flex-direction: column; gap: 12px;">
+          <h2 class="section-title" style="font-size: 0.98rem;">Respaldo y datos de prueba</h2>
+          <p class="section-subtitle">
+            Toda la información se guarda automáticamente en el navegador (localStorage). Exporta una copia JSON periódicamente.
+          </p>
+
+          <button type="button" class="btn btn-secondary" id="btn-cargar-ejemplo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            Cargar datos de ejemplo
+          </button>
+
+          <div class="form-row-2">
+            <button type="button" class="btn btn-primary" id="btn-exportar-json">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Exportar JSON
+            </button>
+
+            <button type="button" class="btn btn-slate" id="btn-importar-json">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              Importar JSON
+            </button>
+            <input type="file" id="input-importar-json" accept="application/json,.json" hidden />
+          </div>
+
+          <hr style="border: none; border-top: 1px solid var(--beige-borde);" />
+
+          <button type="button" class="btn btn-danger btn-sm" id="btn-limpiar-todo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+            Vaciar todos los datos
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       NAVEGACIÓN INFERIOR TIPO APP MÓVIL
+       ====================================================================== -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button type="button" class="nav-btn activo" data-vista="panel">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+        <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+        <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+        <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+      </svg>
+      <span>Panel</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-vista="pedidos">
+      <span class="nav-badge" id="nav-badge-pedidos" style="display: none;">0</span>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span>Pedidos</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-vista="productos">
+      <span class="nav-badge" id="nav-badge-stock" style="display: none; background-color: #B91C1C;">0</span>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+        <line x1="12" y1="22.08" x2="12" y2="12"/>
+      </svg>
+      <span>Catálogo</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-vista="clientes">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+      <span>Clientes</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-vista="config">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+
+  <!-- ======================================================================
+       VENTANA MODAL DINÁMICA PARA FORMULARIOS Y CONFIRMACIONES
+       ====================================================================== -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-titulo">Formulario</h2>
+        <button type="button" class="btn-icon" id="modal-cerrar" aria-label="Cerrar ventana">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-cuerpo"></div>
+      <div class="modal-footer" id="modal-pie"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       LÓGICA DE LA APLICACIÓN EN JAVASCRIPT PURO
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. CONSTANTES, ESTADOS E ILUSTRACIONES SVG DE PANADERÍA
+         -------------------------------------------------------------------- */
+      const CLAVE_STORAGE = 'manjar_soft_datos_v1';
+
+      const ESTADOS_PEDIDO = {
+        recibido: { etiqueta: 'Recibido', orden: 1, siguiente: 'en_preparacion', textoAvance: 'Iniciar preparación' },
+        en_preparacion: { etiqueta: 'En preparación', orden: 2, siguiente: 'listo', textoAvance: 'Marcar listo para entregar' },
+        listo: { etiqueta: 'Finalizado listo para entregar', orden: 3, siguiente: 'entregado', textoAvance: 'Marcar entregado' },
+        entregado: { etiqueta: 'Entregado', orden: 4, siguiente: null, textoAvance: null }
+      };
+
+      const PREFIJOS_PAIS = [
+        { codigo: '+506', pais: 'CR +506' },
+        { codigo: '+502', pais: 'GT +502' },
+        { codigo: '+504', pais: 'HN +504' },
+        { codigo: '+503', pais: 'SV +503' },
+        { codigo: '+505', pais: 'NI +505' },
+        { codigo: '+507', pais: 'PA +507' },
+        { codigo: '+52',  pais: 'MX +52'  },
+        { codigo: '+51',  pais: 'PE +51'  },
+        { codigo: '+57',  pais: 'CO +57'  },
+        { codigo: '+54',  pais: 'AR +54'  },
+        { codigo: '+56',  pais: 'CL +56'  },
+        { codigo: '+34',  pais: 'ES +34'  },
+        { codigo: '+1',   pais: 'US +1'   }
+      ];
+
+      /* Ilustraciones vectoriales integradas para que el catálogo luzca profesional incluso sin conexión */
+      const ILUSTRACIONES_PANADERIA = {
+        baguette: `
+          <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+            <rect width="64" height="64" rx="14" fill="#EFE7D8"/>
+            <path d="M12 46C10 42 15 31 27 20C39 9 49 9 52 13C55 17 50 28 38 39C26 50 14 50 12 46Z" fill="#D99B52" stroke="#1E3A5F" stroke-width="2.4"/>
+            <path d="M24 27L30 33M31 20L37 26M38 14L43 19" stroke="#FFFDF9" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>`,
+        croissant: `
+          <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+            <rect width="64" height="64" rx="14" fill="#EBF2F8"/>
+            <path d="M13 38C13 26 22 18 32 18C42 18 51 26 51 38C51 42 46 44 43 40C41 37 37 36 32 36C27 36 23 37 21 40C18 44 13 42 13 38Z" fill="#E2A44D" stroke="#1E3A5F" stroke-width="2.4"/>
+            <path d="M25 21L27 35M39 21L37 35M32 18V36" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round"/>
+          </svg>`,
+        hogaza: `
+          <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+            <rect width="64" height="64" rx="14" fill="#EFE7D8"/>
+            <path d="M12 38C12 24 21 17 32 17C43 17 52 24 52 38C52 43 48 46 43 46H21C16 46 12 43 12 38Z" fill="#C98A4B" stroke="#1E3A5F" stroke-width="2.4"/>
+            <path d="M23 26C27 23 37 23 41 26M26 32H38" stroke="#FFFDF9" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>`,
+        concha: `
+          <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+            <rect width="64" height="64" rx="14" fill="#EBF2F8"/>
+            <circle cx="32" cy="33" r="17" fill="#E8B878" stroke="#1E3A5F" stroke-width="2.4"/>
+            <path d="M20 28C24 21 40 21 44 28M18 35C24 30 40 30 46 35M23 42C28 38 36 38 41 42" stroke="#FFFDF9" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>`,
+        canela: `
+          <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+            <rect width="64" height="64" rx="14" fill="#EFE7D8"/>
+            <circle cx="32" cy="33" r="17" fill="#D5944D" stroke="#1E3A5F" stroke-width="2.4"/>
+            <path d="M32 33C32 30 36 30 36 33C36 37 28 38 27 33C26 26 37 24 41 30C44 37 36 45 27 43" stroke="#FFFDF9" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>`,
+        pastel: `
+          <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+            <rect width="64" height="64" rx="14" fill="#EBF2F8"/>
+            <path d="M16 28H48L44 46H20L16 28Z" fill="#DF9E5B" stroke="#1E3A5F" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M14 28C14 22 20 18 32 18C44 18 50 22 50 28H14Z" fill="#FFFDF9" stroke="#1E3A5F" stroke-width="2.4"/>
+            <circle cx="32" cy="15" r="3.5" fill="#B91C1C"/>
+          </svg>`
+      };
+
+      /* --------------------------------------------------------------------
+         2. ESTADO DE LA APLICACIÓN Y PERSISTENCIA EN LOCALSTORAGE
+         -------------------------------------------------------------------- */
+      let estado = crearEstadoInicial();
+      let vistaActual = 'panel';
+      let subvistaProductos = 'catalogo';
+      let filtroEstadoPedidos = 'todos';
+      let ordenPedidos = 'fecha_desc';
+      let filtroStockProductos = 'todos';
+      let idPedidoAnimadoNuevo = null;
+      let idPedidoAnimadoEstado = null;
+
+      function crearEstadoInicial() {
+        return {
+          config: {
+            nombreTienda: 'Manjar-Soft',
+            nombreDueno: 'Elena Morales',
+            moneda: '$'
+          },
+          clientes: [],
+          productos: [],
+          movimientos: [],
+          pedidos: [],
+          correlativoOrden: 1001
+        };
+      }
+
+      /* Carga segura desde localStorage */
+      function cargarDatos() {
+        try {
+          const bruto = localStorage.getItem(CLAVE_STORAGE);
+          if (!bruto) return;
+          const parseado = JSON.parse(bruto);
+          if (parseado && typeof parseado === 'object') {
+            estado = {
+              config: {
+                nombreTienda: parseado.config?.nombreTienda || 'Manjar-Soft',
+                nombreDueno: parseado.config?.nombreDueno || 'Propietario',
+                moneda: parseado.config?.moneda || '$'
+              },
+              clientes: Array.isArray(parseado.clientes) ? parseado.clientes : [],
+              productos: Array.isArray(parseado.productos) ? parseado.productos : [],
+              movimientos: Array.isArray(parseado.movimientos) ? parseado.movimientos : [],
+              pedidos: Array.isArray(parseado.pedidos) ? parseado.pedidos : [],
+              correlativoOrden: Number(parseado.correlativoOrden) || 1001
+            };
+          }
+        } catch (err) {
+          console.error('Error al leer localStorage:', err);
+        }
+      }
+
+      /* Guarda el estado completo en localStorage */
+      function guardarDatos() {
+        try {
+          localStorage.setItem(CLAVE_STORAGE, JSON.stringify(estado));
+        } catch (err) {
+          mostrarToast('No se pudieron guardar los datos en el navegador.', 'alerta');
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         3. UTILIDADES DE FORMATO, FECHAS (dd/mm/aaaa), MONEDA Y SEGURIDAD HTML
+         -------------------------------------------------------------------- */
+      function generarId(prefijo) {
+        return `${prefijo}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      }
+
+      function obtenerFechaHoyISO() {
+        const hoy = new Date();
+        const anio = hoy.getFullYear();
+        const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+        const dia = String(hoy.getDate()).padStart(2, '0');
+        return `${anio}-${mes}-${dia}`;
+      }
+
+      /* Convierte YYYY-MM-DD (o ya dd/mm/aaaa) al formato requerido dd/mm/aaaa */
+      function formatearFecha(fechaStr) {
+        if (!fechaStr) return '--/--/----';
+        if (/^\d{2}\/\d{2}\/\d{4}$/.test(fechaStr)) return fechaStr;
+        const partes = fechaStr.split('-');
+        if (partes.length === 3) {
+          return `${partes[2].slice(0, 2)}/${partes[1]}/${partes[0]}`;
+        }
+        return fechaStr;
+      }
+
+      /* Formatea importes siempre con 2 decimales y la moneda configurada */
+      function formatearMoneda(valor) {
+        const numero = Number(valor) || 0;
+        return `${estado.config.moneda} ${numero.toFixed(2)}`;
+      }
+
+      /* Escapa texto para evitar inyección HTML al renderizar plantillas */
+      function escaparHtml(texto) {
+        return String(texto ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* Limpia el teléfono con prefijo para construir enlaces wa.me válidos */
+      function construirEnlaceWhatsApp(prefijo, telefono, mensaje) {
+        const soloDigitos = `${prefijo || ''}${telefono || ''}`.replace(/\D/g, '');
+        if (!soloDigitos) return null;
+        return `https://wa.me/${soloDigitos}?text=${encodeURIComponent(mensaje)}`;
+      }
+
+      /* Genera la miniatura HTML del producto (URL/base64 segura o ilustración SVG) */
+      function renderMiniaturaProducto(producto) {
+        const url = (producto.imagenUrl || '').trim();
+        const esUrlSegura = /^(https?:\/\/|data:image\/)/i.test(url);
+        if (esUrlSegura) {
+          return `<img src="${escaparHtml(url)}" alt="${escaparHtml(producto.nombre)}" onerror="this.style.display='none'; this.parentElement.innerHTML = this.dataset.fallback;" data-fallback="${escaparHtml(ILUSTRACIONES_PANADERIA[producto.ilustracion] || ILUSTRACIONES_PANADERIA.hogaza)}" />`;
+        }
+        return ILUSTRACIONES_PANADERIA[producto.ilustracion] || ILUSTRACIONES_PANADERIA.hogaza;
+      }
+
+      function mostrarToast(mensaje, tipo = 'info') {
+        const contenedor = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${tipo}`;
+        toast.innerHTML = `
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+            ${tipo === 'exito'
+              ? '<polyline points="20 6 9 17 4 12"></polyline>'
+              : tipo === 'alerta'
+                ? '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>'
+                : '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line>'
+            }
+          </svg>
+          <span>${escaparHtml(mensaje)}</span>
+        `;
+        contenedor.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 2900);
+      }
+
+      /* --------------------------------------------------------------------
+         4. SISTEMA DE MODALES REUTILIZABLE (Formularios y Confirmaciones)
+         -------------------------------------------------------------------- */
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalTitulo = document.getElementById('modal-titulo');
+      const modalCuerpo = document.getElementById('modal-cuerpo');
+      const modalPie = document.getElementById('modal-pie');
+
+      function abrirModal({ titulo, htmlCuerpo, htmlPie, alAbrir }) {
+        modalTitulo.textContent = titulo;
+        modalCuerpo.innerHTML = htmlCuerpo;
+        modalPie.innerHTML = htmlPie;
+        modalBackdrop.classList.add('abierto');
+        if (typeof alAbrir === 'function') alAbrir();
+      }
+
+      function cerrarModal() {
+        modalBackdrop.classList.remove('abierto');
+        modalCuerpo.innerHTML = '';
+        modalPie.innerHTML = '';
+      }
+
+      document.getElementById('modal-cerrar').addEventListener('click', cerrarModal);
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) cerrarModal();
+      });
+
+      function abrirModalConfirmacion({ titulo, mensaje, textoConfirmar = 'Confirmar', esPeligro = true, alConfirmar }) {
+        abrirModal({
+          titulo,
+          htmlCuerpo: `<p style="font-size:0.9rem; color:var(--gris-dato);">${escaparHtml(mensaje)}</p>`,
+          htmlPie: `
+            <button type="button" class="btn btn-slate" id="btn-confirm-cancelar">Cancelar</button>
+            <button type="button" class="btn ${esPeligro ? 'btn-danger' : 'btn-primary'}" id="btn-confirm-aceptar">${escaparHtml(textoConfirmar)}</button>
+          `,
+          alAbrir: () => {
+            document.getElementById('btn-confirm-cancelar').onclick = cerrarModal;
+            document.getElementById('btn-confirm-aceptar').onclick = () => {
+              cerrarModal();
+              alConfirmar();
+            };
+          }
+        });
+      }
+
+      /* Marca o limpia el estado de error en un .form-group */
+      function validarGrupo(idGrupo, esValido, mensajePersonalizado) {
+        const grupo = document.getElementById(idGrupo);
+        if (!grupo) return true;
+        const err = grupo.querySelector('.form-error');
+        if (!esValido) {
+          grupo.classList.add('con-error');
+          if (mensajePersonalizado && err) err.textContent = mensajePersonalizado;
+        } else {
+          grupo.classList.remove('con-error');
+        }
+        return esValido;
+      }
+
+      /* --------------------------------------------------------------------
+         5. NAVEGACIÓN ENTRE VISTAS
+         -------------------------------------------------------------------- */
+      function cambiarVista(nombreVista) {
+        vistaActual = nombreVista;
+        document.querySelectorAll('.vista').forEach((sec) => {
+          sec.classList.toggle('activa', sec.id === `vista-${nombreVista}`);
+        });
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.classList.toggle('activo', btn.dataset.vista === nombreVista);
+        });
+        renderizarTodo();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => cambiarVista(btn.dataset.vista));
+      });
+
+      document.querySelectorAll('[data-ir-vista]').forEach((btn) => {
+        btn.addEventListener('click', () => cambiarVista(btn.dataset.irVista));
+      });
+
+      document.querySelectorAll('.subtab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          subvistaProductos = btn.dataset.subtab;
+          document.querySelectorAll('.subtab-btn').forEach((b) => b.classList.toggle('activo', b === btn));
+          document.getElementById('subvista-catalogo').style.display = subvistaProductos === 'catalogo' ? 'block' : 'none';
+          document.getElementById('subvista-movimientos').style.display = subvistaProductos === 'movimientos' ? 'block' : 'none';
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         6. DATOS DE EJEMPLO (8 clientes, 6 productos, movimientos y pedidos)
+         -------------------------------------------------------------------- */
+      function cargarDatosDeEjemplo() {
+        const hoy = new Date();
+        const fechaRelativa = (diasAtras) => {
+          const d = new Date(hoy);
+          d.setDate(d.getDate() - diasAtras);
+          const a = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, '0');
+          const dia = String(d.getDate()).padStart(2, '0');
+          return `${a}-${m}-${dia}`;
+        };
+
+        const clientesEjemplo = [
+          { id: 'cli_1', nombre: 'Lucía Fernández', prefijo: '+506', telefono: '88142230', notas: 'Prefiere baguettes bien doradas y pan sin ajonjolí.' },
+          { id: 'cli_2', nombre: 'Carlos Mendoza', prefijo: '+506', telefono: '70239911', notas: 'Dueño de Cafetería El Grano. Retira a las 8:00 a.m.' },
+          { id: 'cli_3', nombre: 'Andrea Solís', prefijo: '+502', telefono: '55128490', notas: 'Alérgica a las nueces. Le encantan los roles de canela.' },
+          { id: 'cli_4', nombre: 'Mateo Navarro', prefijo: '+52', telefono: '5539182741', notas: 'Pide facturas impresas o envío de resumen por WhatsApp.' },
+          { id: 'cli_5', nombre: 'Valeria Rojas', prefijo: '+506', telefono: '61904412', notas: 'Compra semanal de masa madre todos los sábados.' },
+          { id: 'cli_6', nombre: 'Jorge Castillo', prefijo: '+504', telefono: '98441205', notas: 'Encarga bandejas dulces para reuniones de oficina.' },
+          { id: 'cli_7', nombre: 'Sofía Herrera', prefijo: '+51', telefono: '987654321', notas: 'Solicita empaque individual para sus croissants.' },
+          { id: 'cli_8', nombre: 'Diego Ramírez', prefijo: '+34', telefono: '612345678', notas: 'Cliente frecuente de tarde, paga con tarjeta o efectivo.' }
+        ];
+
+        const productosEjemplo = [
+          {
+            id: 'prod_1',
+            nombre: 'Baguette Rústica',
+            descripcion: 'Barra francesa crujiente de fermentación lenta (280 g).',
+            precio: 2.75,
+            existencias: 22,
+            nivelAlerta: 8,
+            cantidadReorden: 20,
+            ilustracion: 'baguette',
+            imagenUrl: ''
+          },
+          {
+            id: 'prod_2',
+            nombre: 'Croissant de Mantequilla',
+            descripcion: 'Hojaldre artesanal laminado con mantequilla pura.',
+            precio: 2.25,
+            existencias: 5,
+            nivelAlerta: 10,
+            cantidadReorden: 24,
+            ilustracion: 'croissant',
+            imagenUrl: ''
+          },
+          {
+            id: 'prod_3',
+            nombre: 'Hogaza Masa Madre',
+            descripcion: 'Pan artesanal de trigo orgánico, corteza caramelizada.',
+            precio: 5.50,
+            existencias: 14,
+            nivelAlerta: 5,
+            cantidadReorden: 12,
+            ilustracion: 'hogaza',
+            imagenUrl: ''
+          },
+          {
+            id: 'prod_4',
+            nombre: 'Concha de Vainilla',
+            descripcion: 'Pan dulce tradicional suave con cobertura crujiente.',
+            precio: 1.80,
+            existencias: 4,
+            nivelAlerta: 8,
+            cantidadReorden: 20,
+            ilustracion: 'concha',
+            imagenUrl: ''
+          },
+          {
+            id: 'prod_5',
+            nombre: 'Rol de Canela Glaseado',
+            descripcion: 'Espiral tierna con canela Ceylán y glaseado de queso crema.',
+            precio: 3.10,
+            existencias: 18,
+            nivelAlerta: 6,
+            cantidadReorden: 15,
+            ilustracion: 'canela',
+            imagenUrl: ''
+          },
+          {
+            id: 'prod_6',
+            nombre: 'Pastelito de Guayaba y Queso',
+            descripcion: 'Hojaldre relleno de queso crema y jalea de guayaba.',
+            precio: 2.40,
+            existencias: 0,
+            nivelAlerta: 6,
+            cantidadReorden: 18,
+            ilustracion: 'pastel',
+            imagenUrl: ''
+          }
+        ];
+
+        const movimientosEjemplo = [
+          { id: 'mov_1', fecha: fechaRelativa(3), productoId: 'prod_1', productoNombre: 'Baguette Rústica', tipo: 'entrada', cantidad: 30, motivo: 'Horneado inicial de lote' },
+          { id: 'mov_2', fecha: fechaRelativa(2), productoId: 'prod_2', productoNombre: 'Croissant de Mantequilla', tipo: 'entrada', cantidad: 24, motivo: 'Reorden de producción matutina' },
+          { id: 'mov_3', fecha: fechaRelativa(2), productoId: 'prod_2', productoNombre: 'Croissant de Mantequilla', tipo: 'salida', cantidad: 19, motivo: 'Venta en mostrador y pedido #1001' },
+          { id: 'mov_4', fecha: fechaRelativa(1), productoId: 'prod_3', productoNombre: 'Hogaza Masa Madre', tipo: 'entrada', cantidad: 16, motivo: 'Horneado artesanal diario' },
+          { id: 'mov_5', fecha: fechaRelativa(1), productoId: 'prod_4', productoNombre: 'Concha de Vainilla', tipo: 'salida', cantidad: 12, motivo: 'Salida por pedido #1002' },
+          { id: 'mov_6', fecha: fechaRelativa(1), productoId: 'prod_6', productoNombre: 'Pastelito de Guayaba y Queso', tipo: 'salida', cantidad: 10, motivo: 'Agotado en evento de cafetería' },
+          { id: 'mov_7', fecha: fechaRelativa(0), productoId: 'prod_5', productoNombre: 'Rol de Canela Glaseado', tipo: 'entrada', cantidad: 18, motivo: 'Reposición de bandeja fresca' },
+          { id: 'mov_8', fecha: fechaRelativa(0), productoId: 'prod_1', productoNombre: 'Baguette Rústica', tipo: 'salida', cantidad: 8, motivo: 'Salida por pedidos del día' }
+        ];
+
+        const pedidosEjemplo = [
+          {
+            id: 'ped_1',
+            numero: 'ORD-1001',
+            fecha: fechaRelativa(2),
+            clienteId: 'cli_2',
+            estado: 'entregado',
+            items: [
+              { productoId: 'prod_2', nombre: 'Croissant de Mantequilla', cantidad: 10, precioUnitario: 2.25 },
+              { productoId: 'prod_1', nombre: 'Baguette Rústica', cantidad: 4, precioUnitario: 2.75 }
+            ],
+            notas: 'Entrega puntual en mostrador.',
+            total: 33.50
+          },
+          {
+            id: 'ped_2',
+            numero: 'ORD-1002',
+            fecha: fechaRelativa(1),
+            clienteId: 'cli_1',
+            estado: 'listo',
+            items: [
+              { productoId: 'prod_1', nombre: 'Baguette Rústica', cantidad: 2, precioUnitario: 2.75 },
+              { productoId: 'prod_5', nombre: 'Rol de Canela Glaseado', cantidad: 4, precioUnitario: 3.10 }
+            ],
+            notas: 'Empacar por separado para regalo.',
+            total: 17.90
+          },
+          {
+            id: 'ped_3',
+            numero: 'ORD-1003',
+            fecha: fechaRelativa(0),
+            clienteId: 'cli_3',
+            estado: 'listo',
+            items: [
+              { productoId: 'prod_3', nombre: 'Hogaza Masa Madre', cantidad: 1, precioUnitario: 5.50 },
+              { productoId: 'prod_5', nombre: 'Rol de Canela Glaseado', cantidad: 3, precioUnitario: 3.10 }
+            ],
+            notas: 'Sin nueces ni almendras.',
+            total: 14.80
+          },
+          {
+            id: 'ped_4',
+            numero: 'ORD-1004',
+            fecha: fechaRelativa(0),
+            clienteId: 'cli_5',
+            estado: 'en_preparacion',
+            items: [
+              { productoId: 'prod_3', nombre: 'Hogaza Masa Madre', cantidad: 2, precioUnitario: 5.50 },
+              { productoId: 'prod_4', nombre: 'Concha de Vainilla', cantidad: 6, precioUnitario: 1.80 }
+            ],
+            notas: 'Rebanar una de las hogazas.',
+            total: 21.80
+          },
+          {
+            id: 'ped_5',
+            numero: 'ORD-1005',
+            fecha: fechaRelativa(0),
+            clienteId: 'cli_6',
+            estado: 'recibido',
+            items: [
+              { productoId: 'prod_2', nombre: 'Croissant de Mantequilla', cantidad: 4, precioUnitario: 2.25 },
+              { productoId: 'prod_4', nombre: 'Concha de Vainilla', cantidad: 4, precioUnitario: 1.80 }
+            ],
+            notas: 'Retira después de las 4:00 p.m.',
+            total: 16.20
+          }
+        ];
+
+        estado.clientes = clientesEjemplo;
+        estado.productos = productosEjemplo;
+        estado.movimientos = movimientosEjemplo;
+        estado.pedidos = pedidosEjemplo;
+        estado.correlativoOrden = 1006;
+        guardarDatos();
+        renderizarTodo();
+        mostrarToast('Se cargaron 8 clientes, 6 productos, movimientos y pedidos de ejemplo.', 'exito');
+      }
+
+      function solicitarCargarEjemplo() {
+        const hayDatos = estado.clientes.length > 0 || estado.productos.length > 0 || estado.pedidos.length > 0;
+        if (!hayDatos) {
+          cargarDatosDeEjemplo();
+          return;
+        }
+        abrirModalConfirmacion({
+          titulo: 'Cargar datos de ejemplo',
+          mensaje: 'Esto reemplazará los clientes, productos, movimientos y pedidos actuales por el conjunto de prueba (8 clientes, 6 productos y movimientos realistas). ¿Deseas continuar?',
+          textoConfirmar: 'Cargar ejemplo',
+          esPeligro: false,
+          alConfirmar: cargarDatosDeEjemplo
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         7. RENDERIZADO DE CABECERA, PANEL PRINCIPAL Y BADGES
+         -------------------------------------------------------------------- */
+      function renderizarCabeceraYBadges() {
+        document.getElementById('header-tienda').textContent = estado.config.nombreTienda || 'Manjar-Soft';
+        document.getElementById('header-dueno').textContent = `Propietario: ${estado.config.nombreDueno || 'Sin definir'}`;
+
+        const pedidosActivos = estado.pedidos.filter((p) => p.estado !== 'entregado').length;
+        const badgePedidos = document.getElementById('nav-badge-pedidos');
+        badgePedidos.textContent = pedidosActivos;
+        badgePedidos.style.display = pedidosActivos > 0 ? 'inline-flex' : 'none';
+
+        const stockBajoCount = estado.productos.filter((p) => p.existencias <= p.nivelAlerta).length;
+        const badgeStock = document.getElementById('nav-badge-stock');
+        badgeStock.textContent = stockBajoCount;
+        badgeStock.style.display = stockBajoCount > 0 ? 'inline-flex' : 'none';
+      }
+
+      function renderizarPanel() {
+        document.getElementById('panel-fecha-hoy').textContent = `Resumen operativo al ${formatearFecha(obtenerFechaHoyISO())}`;
+
+        const nuevos = estado.pedidos.filter((p) => p.estado === 'recibido').length;
+        const enPrep = estado.pedidos.filter((p) => p.estado === 'en_preparacion').length;
+        const listos = estado.pedidos.filter((p) => p.estado === 'listo');
+        const entregados = estado.pedidos.filter((p) => p.estado === 'entregado').length;
+        const totalFacturado = estado.pedidos.reduce((acc, p) => acc + Number(p.total || 0), 0);
+        const alertas = estado.productos.filter((p) => p.existencias <= p.nivelAlerta);
+
+        document.getElementById('kpi-nuevos').textContent = nuevos;
+        document.getElementById('kpi-preparacion').textContent = enPrep;
+        document.getElementById('kpi-listos').textContent = listos.length;
+
+        document.getElementById('stat-entregados').textContent = entregados;
+        document.getElementById('stat-facturado').textContent = formatearMoneda(totalFacturado);
+        document.getElementById('stat-alertas').textContent = `${alertas.length} ${alertas.length === 1 ? 'producto' : 'productos'}`;
+
+        // Lista rápida de pedidos listos para avisar por WhatsApp
+        const contListos = document.getElementById('panel-lista-listos');
+        if (listos.length === 0) {
+          contListos.innerHTML = `<p style="font-size:0.82rem; color:var(--gris-medio);">No hay pedidos pendientes de retiro en este momento.</p>`;
+        } else {
+          contListos.innerHTML = listos.map((ped) => {
+            const cli = estado.clientes.find((c) => c.id === ped.clienteId);
+            const enlaceWa = cli ? construirEnlaceWhatsApp(
+              cli.prefijo,
+              cli.telefono,
+              `¡Hola ${cli.nombre}! Te saludamos de *${estado.config.nombreTienda}*. Tu pedido *${ped.numero}* por un total de *${formatearMoneda(ped.total)}* ya está finalizado y listo para retirar. ¡Te esperamos!`
+            ) : null;
+
+            return `
+              <div class="mov-item">
+                <div style="min-width:0;">
+                  <div style="font-weight:700; font-size:0.86rem; color:var(--azul-primario);">
+                    ${escaparHtml(ped.numero)} · ${escaparHtml(cli ? cli.nombre : 'Cliente eliminado')}
+                  </div>
+                  <div style="font-size:0.75rem; color:var(--gris-medio);">
+                    ${formatearFecha(ped.fecha)} · <strong>${formatearMoneda(ped.total)}</strong>
+                  </div>
+                </div>
+                ${enlaceWa
+                  ? `<a href="${enlaceWa}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Avisar pedido listo</a>`
+                  : `<span class="badge badge-alerta">Sin teléfono</span>`
+                }
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Lista rápida de productos con stock bajo o agotado
+        const contAlertas = document.getElementById('panel-lista-alertas');
+        if (alertas.length === 0) {
+          contAlertas.innerHTML = `<p style="font-size:0.82rem; color:var(--gris-medio);">Todos los productos tienen existencias saludables.</p>`;
+        } else {
+          contAlertas.innerHTML = alertas.map((prod) => `
+            <div class="mov-item">
+              <div style="min-width:0;">
+                <div style="font-weight:600; font-size:0.85rem; color:var(--gris-oscuro);">${escaparHtml(prod.nombre)}</div>
+                <div style="font-size:0.74rem; color:var(--gris-medio);">
+                  Stock: <strong style="color:var(--peligro-fg);">${prod.existencias}</strong> (alerta ≤ ${prod.nivelAlerta}) · Reorden: ${prod.cantidadReorden}
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-reorden-rapido="${prod.id}">Reordenar</button>
+            </div>
+          `).join('');
+
+          contAlertas.querySelectorAll('[data-reorden-rapido]').forEach((btn) => {
+            btn.addEventListener('click', () => abrirModalMovimiento(btn.dataset.reordenRapido, 'entrada'));
+          });
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         8. GESTIÓN DE CLIENTES (Alta, Edición, Borrado con confirmación y Buscador)
+         -------------------------------------------------------------------- */
+      function renderizarClientes() {
+        const termino = document.getElementById('buscar-clientes').value.trim().toLowerCase();
+        const filtrados = estado.clientes.filter((c) => c.nombre.toLowerCase().includes(termino));
+        const contenedor = document.getElementById('lista-clientes');
+
+        if (filtrados.length === 0) {
+          contenedor.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <strong>${estado.clientes.length === 0 ? 'Aún no hay clientes registrados' : 'No se encontraron clientes'}</strong>
+              <p>${estado.clientes.length === 0 ? 'Agrega tu primer cliente o carga los datos de ejemplo desde Ajustes.' : 'Prueba con otro nombre en el buscador.'}</p>
+              ${estado.clientes.length === 0 ? '<button type="button" class="btn btn-primary btn-sm" id="empty-nuevo-cliente">+ Nuevo cliente</button>' : ''}
+            </div>
+          `;
+          const btnEmpty = document.getElementById('empty-nuevo-cliente');
+          if (btnEmpty) btnEmpty.onclick = () => abrirModalCliente();
+          return;
+        }
+
+        contenedor.innerHTML = filtrados.map((cli) => {
+          const iniciales = cli.nombre
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((p) => p[0].toUpperCase())
+            .join('') || 'CL';
+          const numPedidos = estado.pedidos.filter((p) => p.clienteId === cli.id).length;
+          const enlaceWa = construirEnlaceWhatsApp(
+            cli.prefijo,
+            cli.telefono,
+            `¡Hola ${cli.nombre}! Te escribimos de *${estado.config.nombreTienda}*.`
+          );
+
+          return `
+            <article class="client-card">
+              <div class="client-avatar" aria-hidden="true">${escaparHtml(iniciales)}</div>
+              <div class="client-body">
+                <div class="client-name">${escaparHtml(cli.nombre)}</div>
+                <div class="client-phone">
+                  <span class="dato-resaltado">${escaparHtml(cli.prefijo)} ${escaparHtml(cli.telefono)}</span>
+                  <span style="font-size:0.73rem; color:var(--gris-medio); margin-left:4px;">· ${numPedidos} ${numPedidos === 1 ? 'pedido' : 'pedidos'}</span>
+                </div>
+                ${cli.notas ? `<div class="client-notes">${escaparHtml(cli.notas)}</div>` : ''}
+              </div>
+              <div class="client-actions">
+                ${enlaceWa ? `
+                  <a href="${enlaceWa}" target="_blank" rel="noopener noreferrer" class="btn-icon" title="Escribir por WhatsApp" aria-label="Escribir por WhatsApp">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                  </a>` : ''}
+                <button type="button" class="btn-icon" data-editar-cliente="${cli.id}" title="Editar cliente" aria-label="Editar cliente">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                  </svg>
+                </button>
+                <button type="button" class="btn-icon danger" data-borrar-cliente="${cli.id}" title="Eliminar cliente" aria-label="Eliminar cliente">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        contenedor.querySelectorAll('[data-editar-cliente]').forEach((btn) => {
+          btn.addEventListener('click', () => abrirModalCliente(btn.dataset.editarCliente));
+        });
+        contenedor.querySelectorAll('[data-borrar-cliente]').forEach((btn) => {
+          btn.addEventListener('click', () => eliminarClienteConConfirmacion(btn.dataset.borrarCliente));
+        });
+      }
+
+      function abrirModalCliente(clienteId = null) {
+        const cliente = clienteId ? estado.clientes.find((c) => c.id === clienteId) : null;
+        const opcionesPrefijo = PREFIJOS_PAIS.map((p) =>
+          `<option value="${p.codigo}" ${(cliente?.prefijo || '+506') === p.codigo ? 'selected' : ''}>${p.pais}</option>`
+        ).join('');
+
+        abrirModal({
+          titulo: cliente ? 'Editar cliente' : 'Nuevo cliente',
+          htmlCuerpo: `
+            <form id="form-cliente" novalidate style="display:flex; flex-direction:column; gap:12px;">
+              <div class="form-group" id="fg-cli-nombre">
+                <label class="form-label" for="cli-nombre">Nombre completo *</label>
+                <input type="text" class="input-control" id="cli-nombre" value="${escaparHtml(cliente?.nombre || '')}" placeholder="Ej. Lucía Fernández" />
+                <span class="form-error">El nombre debe tener al menos 2 caracteres.</span>
+              </div>
+
+              <div class="form-group" id="fg-cli-telefono">
+                <label class="form-label" for="cli-telefono">Teléfono con prefijo de país *</label>
+                <div class="form-row-phone">
+                  <select class="select-control" id="cli-prefijo" aria-label="Prefijo de país">${opcionesPrefijo}</select>
+                  <input type="tel" class="input-control" id="cli-telefono" value="${escaparHtml(cliente?.telefono || '')}" placeholder="Ej. 88142230" />
+                </div>
+                <span class="form-error">Ingresa un número de teléfono válido (6 a 15 dígitos).</span>
+              </div>
+
+              <div class="form-group" id="fg-cli-notas">
+                <label class="form-label" for="cli-notas">Notas</label>
+                <textarea class="textarea-control" id="cli-notas" rows="3" placeholder="Preferencias de pan, alergias, horario de retiro...">${escaparHtml(cliente?.notas || '')}</textarea>
+              </div>
+            </form>
+          `,
+          htmlPie: `
+            <button type="button" class="btn btn-slate" id="btn-cli-cancelar">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="btn-cli-guardar">${cliente ? 'Guardar cambios' : 'Crear cliente'}</button>
+          `,
+          alAbrir: () => {
+            document.getElementById('btn-cli-cancelar').onclick = cerrarModal;
+            document.getElementById('btn-cli-guardar').onclick = () => {
+              const nombre = document.getElementById('cli-nombre').value.trim();
+              const prefijo = document.getElementById('cli-prefijo').value;
+              const telefonoRaw = document.getElementById('cli-telefono').value.trim();
+              const digitos = telefonoRaw.replace(/\D/g, '');
+              const notas = document.getElementById('cli-notas').value.trim();
+
+              const okNombre = validarGrupo('fg-cli-nombre', nombre.length >= 2);
+              const okTel = validarGrupo('fg-cli-telefono', digitos.length >= 6 && digitos.length <= 15);
+              if (!okNombre || !okTel) return;
+
+              if (cliente) {
+                cliente.nombre = nombre;
+                cliente.prefijo = prefijo;
+                cliente.telefono = digitos;
+                cliente.notas = notas;
+                mostrarToast('Cliente actualizado correctamente.', 'exito');
+              } else {
+                estado.clientes.unshift({
+                  id: generarId('cli'),
+                  nombre,
+                  prefijo,
+                  telefono: digitos,
+                  notas
+                });
+                mostrarToast('Cliente agregado al directorio.', 'exito');
+              }
+
+              guardarDatos();
+              cerrarModal();
+              renderizarTodo();
+            };
+          }
+        });
+      }
+
+      function eliminarClienteConConfirmacion(clienteId) {
+        const cliente = estado.clientes.find((c) => c.id === clienteId);
+        if (!cliente) return;
+        const pedidosAsociados = estado.pedidos.filter((p) => p.clienteId === clienteId).length;
+        const avisoPedidos = pedidosAsociados > 0
+          ? ` Tiene ${pedidosAsociados} pedido(s) registrados en el historial (se conservarán como cliente eliminado).`
+          : '';
+
+        abrirModalConfirmacion({
+          titulo: 'Eliminar cliente',
+          mensaje: `¿Seguro que deseas eliminar a "${cliente.nombre}"?${avisoPedidos}`,
+          textoConfirmar: 'Sí, eliminar',
+          esPeligro: true,
+          alConfirmar: () => {
+            estado.clientes = estado.clientes.filter((c) => c.id !== clienteId);
+            guardarDatos();
+            renderizarTodo();
+            mostrarToast('Cliente eliminado.', 'info');
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         9. CATÁLOGO DE PRODUCTOS, INVENTARIO Y MOVIMIENTOS
+         -------------------------------------------------------------------- */
+      function renderizarProductos() {
+        const termino = document.getElementById('buscar-productos').value.trim().toLowerCase();
+        const filtrados = estado.productos.filter((p) => {
+          const coincideTexto = p.nombre.toLowerCase().includes(termino) || (p.descripcion || '').toLowerCase().includes(termino);
+          const coincideStock = filtroStockProductos === 'bajo' ? p.existencias <= p.nivelAlerta : true;
+          return coincideTexto && coincideStock;
+        });
+
+        const contenedor = document.getElementById('lista-productos');
+        if (filtrados.length === 0) {
+          contenedor.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <strong>${estado.productos.length === 0 ? 'Catálogo vacío' : 'Sin coincidencias'}</strong>
+              <p>${estado.productos.length === 0 ? 'Registra tus productos de panadería con sus existencias y nivel de alerta.' : 'No hay productos que coincidan con el filtro aplicado.'}</p>
+              ${estado.productos.length === 0 ? '<button type="button" class="btn btn-primary btn-sm" id="empty-nuevo-prod">+ Nuevo producto</button>' : ''}
+            </div>
+          `;
+          const btnEmpty = document.getElementById('empty-nuevo-prod');
+          if (btnEmpty) btnEmpty.onclick = () => abrirModalProducto();
+        } else {
+          contenedor.innerHTML = filtrados.map((prod) => {
+            const esBajo = prod.existencias <= prod.nivelAlerta;
+            const referenciaMax = Math.max(prod.nivelAlerta * 2.5, prod.cantidadReorden || 15, prod.existencias, 10);
+            const porcentaje = Math.min(100, Math.round((prod.existencias / referenciaMax) * 100));
+
+            return `
+              <article class="product-card">
+                <div class="product-head">
+                  <div class="product-thumb">${renderMiniaturaProducto(prod)}</div>
+                  <div class="product-info">
+                    <div class="product-title-row">
+                      <h3 class="product-name">${escaparHtml(prod.nombre)}</h3>
+                      <span class="monto-destacado" style="font-size:0.86rem;">${formatearMoneda(prod.precio)}</span>
+                    </div>
+                    <p class="product-desc">${escaparHtml(prod.descripcion || 'Sin descripción')}</p>
+                  </div>
+                </div>
+
+                <div class="stock-metrics">
+                  <div>
+                    <div class="stock-metric-label">Existencias</div>
+                    <div class="stock-metric-val ${esBajo ? 'bajo' : ''}">${prod.existencias}</div>
+                  </div>
+                  <div>
+                    <div class="stock-metric-label">Nivel alerta</div>
+                    <div class="stock-metric-val">${prod.nivelAlerta}</div>
+                  </div>
+                  <div>
+                    <div class="stock-metric-label">Reorden</div>
+                    <div class="stock-metric-val">+${prod.cantidadReorden}</div>
+                  </div>
+                </div>
+
+                <div class="stock-bar-wrap" title="Nivel de inventario">
+                  <div class="stock-bar-fill ${esBajo ? 'bajo' : ''}" style="width: ${porcentaje}%;"></div>
+                </div>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  ${esBajo
+                    ? `<span class="badge badge-alerta">${prod.existencias === 0 ? 'Agotado · Reordenar' : 'Stock bajo · Reordenar'}</span>`
+                    : `<span class="badge badge-listo">Stock óptimo</span>`
+                  }
+                  <div style="display:flex; gap:6px; margin-left:auto;">
+                    <button type="button" class="btn btn-secondary btn-sm" data-reorden-prod="${prod.id}">Reorden / Stock</button>
+                    <button type="button" class="btn-icon" data-editar-prod="${prod.id}" title="Editar producto" aria-label="Editar producto">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="btn-icon danger" data-borrar-prod="${prod.id}" title="Eliminar producto" aria-label="Eliminar producto">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          contenedor.querySelectorAll('[data-reorden-prod]').forEach((btn) => {
+            btn.addEventListener('click', () => abrirModalMovimiento(btn.dataset.reordenProd, 'entrada'));
+          });
+          contenedor.querySelectorAll('[data-editar-prod]').forEach((btn) => {
+            btn.addEventListener('click', () => abrirModalProducto(btn.dataset.editarProd));
+          });
+          contenedor.querySelectorAll('[data-borrar-prod]').forEach((btn) => {
+            btn.addEventListener('click', () => eliminarProductoConConfirmacion(btn.dataset.borrarProd));
+          });
+        }
+
+        renderizarMovimientos();
+      }
+
+      function renderizarMovimientos() {
+        const cont = document.getElementById('lista-movimientos');
+        if (estado.movimientos.length === 0) {
+          cont.innerHTML = `<p style="font-size:0.84rem; color:var(--gris-medio);">No hay movimientos de inventario registrados aún.</p>`;
+          return;
+        }
+        const ordenados = [...estado.movimientos].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+        cont.innerHTML = ordenados.map((m) => `
+          <div class="mov-item">
+            <div style="min-width:0;">
+              <div style="font-weight:600; font-size:0.86rem; color:var(--azul-primario);">${escaparHtml(m.productoNombre)}</div>
+              <div style="font-size:0.75rem; color:var(--gris-medio);">
+                ${formatearFecha(m.fecha)} · ${escaparHtml(m.motivo)}
+              </div>
+            </div>
+            <span class="mov-qty ${m.tipo === 'entrada' ? 'entrada' : 'salida'}">
+              ${m.tipo === 'entrada' ? '+' : '-'}${m.cantidad}
+            </span>
+          </div>
+        `).join('');
+      }
+
+      function abrirModalProducto(productoId = null) {
+        const prod = productoId ? estado.productos.find((p) => p.id === productoId) : null;
+        let ilustracionSel = prod?.ilustracion || 'baguette';
+
+        const botonesIlustracion = Object.keys(ILUSTRACIONES_PANADERIA).map((clave) => `
+          <button type="button" class="ilustracion-opt ${clave === ilustracionSel ? 'seleccionada' : ''}" data-ilus="${clave}" title="${clave}">
+            ${ILUSTRACIONES_PANADERIA[clave]}
+          </button>
+        `).join('');
+
+        abrirModal({
+          titulo: prod ? 'Editar producto' : 'Nuevo producto',
+          htmlCuerpo: `
+            <form id="form-producto" novalidate style="display:flex; flex-direction:column; gap:12px;">
+              <div class="form-group" id="fg-prod-nombre">
+                <label class="form-label" for="prod-nombre">Nombre del producto (item) *</label>
+                <input type="text" class="input-control" id="prod-nombre" value="${escaparHtml(prod?.nombre || '')}" placeholder="Ej. Baguette Rústica" />
+                <span class="form-error">Ingresa el nombre del producto.</span>
+              </div>
+
+              <div class="form-group" id="fg-prod-desc">
+                <label class="form-label" for="prod-desc">Descripción *</label>
+                <textarea class="textarea-control" id="prod-desc" rows="2" placeholder="Describe ingredientes, peso o presentación...">${escaparHtml(prod?.descripcion || '')}</textarea>
+                <span class="form-error">Ingresa una descripción breve del producto.</span>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group" id="fg-prod-precio">
+                  <label class="form-label" for="prod-precio">Precio (${escaparHtml(estado.config.moneda)}) *</label>
+                  <input type="number" step="0.01" min="0.01" class="input-control" id="prod-precio" value="${prod ? Number(prod.precio).toFixed(2) : ''}" placeholder="0.00" />
+                  <span class="form-error">Ingresa un precio mayor a 0.</span>
+                </div>
+
+                <div class="form-group" id="fg-prod-stock">
+                  <label class="form-label" for="prod-stock">Existencias actuales *</label>
+                  <input type="number" step="1" min="0" class="input-control" id="prod-stock" value="${prod ? prod.existencias : '10'}" />
+                  <span class="form-error">Ingresa 0 o un número positivo.</span>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group" id="fg-prod-alerta">
+                  <label class="form-label" for="prod-alerta">Nivel de alerta *</label>
+                  <input type="number" step="1" min="0" class="input-control" id="prod-alerta" value="${prod ? prod.nivelAlerta : '5'}" />
+                  <span class="form-error">Ingresa un nivel válido.</span>
+                </div>
+
+                <div class="form-group" id="fg-prod-reorden">
+                  <label class="form-label" for="prod-reorden">Cantidad de reorden *</label>
+                  <input type="number" step="1" min="1" class="input-control" id="prod-reorden" value="${prod ? prod.cantidadReorden : '15'}" />
+                  <span class="form-error">Debe ser al menos 1.</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Ilustración integrada</label>
+                <div class="ilustracion-grid" id="selector-ilustracion">${botonesIlustracion}</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prod-imagen-url">Imagen ilustrativa: URL o archivo local (opcional)</label>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <input type="text" class="input-control" id="prod-imagen-url" value="${escaparHtml(prod?.imagenUrl || '')}" placeholder="https://... o sube una foto" />
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-subir-foto-prod" style="white-space:nowrap;">Subir foto</button>
+                  <input type="file" id="input-foto-prod" accept="image/*" hidden />
+                </div>
+              </div>
+            </form>
+          `,
+          htmlPie: `
+            <button type="button" class="btn btn-slate" id="btn-prod-cancelar">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="btn-prod-guardar">${prod ? 'Guardar cambios' : 'Crear producto'}</button>
+          `,
+          alAbrir: () => {
+            const btnSubirFoto = document.getElementById('btn-subir-foto-prod');
+            const inputFoto = document.getElementById('input-foto-prod');
+            const inputImgUrl = document.getElementById('prod-imagen-url');
+
+            btnSubirFoto.addEventListener('click', () => inputFoto.click());
+            inputFoto.addEventListener('change', (e) => {
+              const archivo = e.target.files[0];
+              if (!archivo) return;
+              const lector = new FileReader();
+              lector.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                  const maxDim = 240;
+                  const escala = Math.min(1, maxDim / Math.max(img.width, img.height));
+                  const canvas = document.createElement('canvas');
+                  canvas.width = Math.max(1, Math.round(img.width * escala));
+                  canvas.height = Math.max(1, Math.round(img.height * escala));
+                  const ctx = canvas.getContext('2d');
+                  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                  inputImgUrl.value = canvas.toDataURL('image/jpeg', 0.8);
+                  mostrarToast('Imagen cargada y optimizada.', 'exito');
+                };
+                img.src = ev.target.result;
+              };
+              lector.readAsDataURL(archivo);
+            });
+
+            document.querySelectorAll('#selector-ilustracion .ilustracion-opt').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                ilustracionSel = btn.dataset.ilus;
+                document.querySelectorAll('#selector-ilustracion .ilustracion-opt').forEach((b) => {
+                  b.classList.toggle('seleccionada', b === btn);
+                });
+              });
+            });
+
+            document.getElementById('btn-prod-cancelar').onclick = cerrarModal;
+            document.getElementById('btn-prod-guardar').onclick = () => {
+              const nombre = document.getElementById('prod-nombre').value.trim();
+              const descripcion = document.getElementById('prod-desc').value.trim();
+              const precio = parseFloat(document.getElementById('prod-precio').value);
+              const existencias = parseInt(document.getElementById('prod-stock').value, 10);
+              const nivelAlerta = parseInt(document.getElementById('prod-alerta').value, 10);
+              const cantidadReorden = parseInt(document.getElementById('prod-reorden').value, 10);
+              const imagenUrl = document.getElementById('prod-imagen-url').value.trim();
+
+              const okNombre = validarGrupo('fg-prod-nombre', nombre.length >= 2);
+              const okDesc = validarGrupo('fg-prod-desc', descripcion.length >= 3);
+              const okPrecio = validarGrupo('fg-prod-precio', !Number.isNaN(precio) && precio > 0);
+              const okStock = validarGrupo('fg-prod-stock', !Number.isNaN(existencias) && existencias >= 0);
+              const okAlerta = validarGrupo('fg-prod-alerta', !Number.isNaN(nivelAlerta) && nivelAlerta >= 0);
+              const okReorden = validarGrupo('fg-prod-reorden', !Number.isNaN(cantidadReorden) && cantidadReorden >= 1);
+
+              if (!okNombre || !okDesc || !okPrecio || !okStock || !okAlerta || !okReorden) return;
+
+              if (prod) {
+                const diferencia = existencias - prod.existencias;
+                prod.nombre = nombre;
+                prod.descripcion = descripcion;
+                prod.precio = Number(precio.toFixed(2));
+                prod.existencias = existencias;
+                prod.nivelAlerta = nivelAlerta;
+                prod.cantidadReorden = cantidadReorden;
+                prod.ilustracion = ilustracionSel;
+                prod.imagenUrl = imagenUrl;
+
+                if (diferencia !== 0) {
+                  estado.movimientos.unshift({
+                    id: generarId('mov'),
+                    fecha: obtenerFechaHoyISO(),
+                    productoId: prod.id,
+                    productoNombre: prod.nombre,
+                    tipo: diferencia > 0 ? 'entrada' : 'salida',
+                    cantidad: Math.abs(diferencia),
+                    motivo: 'Ajuste manual en ficha de producto'
+                  });
+                }
+                mostrarToast('Producto actualizado.', 'exito');
+              } else {
+                const nuevoId = generarId('prod');
+                estado.productos.unshift({
+                  id: nuevoId,
+                  nombre,
+                  descripcion,
+                  precio: Number(precio.toFixed(2)),
+                  existencias,
+                  nivelAlerta,
+                  cantidadReorden,
+                  ilustracion: ilustracionSel,
+                  imagenUrl
+                });
+                if (existencias > 0) {
+                  estado.movimientos.unshift({
+                    id: generarId('mov'),
+                    fecha: obtenerFechaHoyISO(),
+                    productoId: nuevoId,
+                    productoNombre: nombre,
+                    tipo: 'entrada',
+                    cantidad: existencias,
+                    motivo: 'Inventario inicial del producto'
+                  });
+                }
+                mostrarToast('Producto agregado al catálogo.', 'exito');
+              }
+
+              guardarDatos();
+              cerrarModal();
+              renderizarTodo();
+            };
+          }
+        });
+      }
+
+      function abrirModalMovimiento(productoIdPreseleccionado = null, tipoPorDefecto = 'entrada') {
+        if (estado.productos.length === 0) {
+          mostrarToast('Primero crea al menos un producto en el catálogo.', 'alerta');
+          return;
+        }
+        const prodInicial = estado.productos.find((p) => p.id === productoIdPreseleccionado) || estado.productos[0];
+
+        abrirModal({
+          titulo: 'Reorden / Movimiento de inventario',
+          htmlCuerpo: `
+            <form id="form-movimiento" novalidate style="display:flex; flex-direction:column; gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="mov-producto">Producto</label>
+                <select class="select-control" id="mov-producto">
+                  ${estado.productos.map((p) =>
+                    `<option value="${p.id}" ${p.id === prodInicial.id ? 'selected' : ''}>${escaparHtml(p.nombre)} (Stock: ${p.existencias})</option>`
+                  ).join('')}
+                </select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="mov-tipo">Tipo de movimiento</label>
+                  <select class="select-control" id="mov-tipo">
+                    <option value="entrada" ${tipoPorDefecto === 'entrada' ? 'selected' : ''}>Entrada / Reorden (+)</option>
+                    <option value="salida" ${tipoPorDefecto === 'salida' ? 'selected' : ''}>Salida / Merma (-)</option>
+                  </select>
+                </div>
+
+                <div class="form-group" id="fg-mov-cantidad">
+                  <label class="form-label" for="mov-cantidad">Cantidad *</label>
+                  <input type="number" min="1" step="1" class="input-control" id="mov-cantidad" value="${prodInicial.cantidadReorden || 10}" />
+                  <span class="form-error">Ingresa una cantidad válida.</span>
+                </div>
+              </div>
+
+              <div class="form-group" id="fg-mov-motivo">
+                <label class="form-label" for="mov-motivo">Motivo *</label>
+                <input type="text" class="input-control" id="mov-motivo" value="Reorden de inventario" placeholder="Ej. Horneado vespertino, merma..." />
+                <span class="form-error">Describe brevemente el motivo.</span>
+              </div>
+            </form>
+          `,
+          htmlPie: `
+            <button type="button" class="btn btn-slate" id="btn-mov-cancelar">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="btn-mov-guardar">Registrar movimiento</button>
+          `,
+          alAbrir: () => {
+            const selectProd = document.getElementById('mov-producto');
+            const selectTipo = document.getElementById('mov-tipo');
+            const inputCant = document.getElementById('mov-cantidad');
+            const inputMotivo = document.getElementById('mov-motivo');
+
+            selectProd.addEventListener('change', () => {
+              const p = estado.productos.find((x) => x.id === selectProd.value);
+              if (p && selectTipo.value === 'entrada') {
+                inputCant.value = p.cantidadReorden || 10;
+              }
+            });
+
+            selectTipo.addEventListener('change', () => {
+              inputMotivo.value = selectTipo.value === 'entrada' ? 'Reorden de inventario' : 'Ajuste o merma en tienda';
+            });
+
+            document.getElementById('btn-mov-cancelar').onclick = cerrarModal;
+            document.getElementById('btn-mov-guardar').onclick = () => {
+              const prod = estado.productos.find((p) => p.id === selectProd.value);
+              const tipo = selectTipo.value;
+              const cantidad = parseInt(inputCant.value, 10);
+              const motivo = inputMotivo.value.trim();
+
+              const okCant = validarGrupo('fg-mov-cantidad', !Number.isNaN(cantidad) && cantidad >= 1);
+              const okMotivo = validarGrupo('fg-mov-motivo', motivo.length >= 3);
+              if (!okCant || !okMotivo || !prod) return;
+
+              if (tipo === 'salida' && cantidad > prod.existencias) {
+                validarGrupo('fg-mov-cantidad', false, `Solo hay ${prod.existencias} unidades en stock.`);
+                return;
+              }
+
+              prod.existencias = tipo === 'entrada' ? prod.existencias + cantidad : prod.existencias - cantidad;
+              estado.movimientos.unshift({
+                id: generarId('mov'),
+                fecha: obtenerFechaHoyISO(),
+                productoId: prod.id,
+                productoNombre: prod.nombre,
+                tipo,
+                cantidad,
+                motivo
+              });
+
+              guardarDatos();
+              cerrarModal();
+              renderizarTodo();
+              mostrarToast(`Stock actualizado: ${prod.nombre} (${prod.existencias} uds).`, 'exito');
+            };
+          }
+        });
+      }
+
+      function eliminarProductoConConfirmacion(productoId) {
+        const prod = estado.productos.find((p) => p.id === productoId);
+        if (!prod) return;
+
+        abrirModalConfirmacion({
+          titulo: 'Eliminar producto',
+          mensaje: `¿Deseas eliminar "${prod.nombre}" del catálogo?`,
+          textoConfirmar: 'Sí, eliminar',
+          esPeligro: true,
+          alConfirmar: () => {
+            estado.productos = estado.productos.filter((p) => p.id !== productoId);
+            guardarDatos();
+            renderizarTodo();
+            mostrarToast('Producto eliminado del catálogo.', 'info');
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         10. GESTIÓN DE PEDIDOS (Alta, Estados, Animaciones, Historial, WhatsApp)
+         -------------------------------------------------------------------- */
+      function renderizarPedidos() {
+        const termino = document.getElementById('buscar-pedidos').value.trim().toLowerCase();
+
+        let lista = estado.pedidos.filter((ped) => {
+          const cli = estado.clientes.find((c) => c.id === ped.clienteId);
+          const nombreCli = (cli ? cli.nombre : 'cliente eliminado').toLowerCase();
+          const coincideTexto = ped.numero.toLowerCase().includes(termino) || nombreCli.includes(termino);
+          const coincideEstado = filtroEstadoPedidos === 'todos' || ped.estado === filtroEstadoPedidos;
+          return coincideTexto && coincideEstado;
+        });
+
+        lista.sort((a, b) => {
+          if (ordenPedidos === 'fecha_asc') {
+            return (a.fecha || '').localeCompare(b.fecha || '') || a.numero.localeCompare(b.numero);
+          }
+          if (ordenPedidos === 'estado') {
+            const ordA = ESTADOS_PEDIDO[a.estado]?.orden || 99;
+            const ordB = ESTADOS_PEDIDO[b.estado]?.orden || 99;
+            if (ordA !== ordB) return ordA - ordB;
+            return (b.fecha || '').localeCompare(a.fecha || '');
+          }
+          // Por defecto: fecha más reciente primero
+          return (b.fecha || '').localeCompare(a.fecha || '') || b.numero.localeCompare(a.numero);
+        });
+
+        const contenedor = document.getElementById('lista-pedidos');
+        if (lista.length === 0) {
+          contenedor.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <strong>${estado.pedidos.length === 0 ? 'Sin pedidos registrados' : 'No hay pedidos con ese filtro'}</strong>
+              <p>${estado.pedidos.length === 0 ? 'Crea un nuevo pedido o carga los datos de ejemplo.' : 'Cambia los filtros de estado o el término de búsqueda.'}</p>
+              ${estado.pedidos.length === 0 ? '<button type="button" class="btn btn-primary btn-sm" id="empty-nuevo-pedido">+ Nuevo pedido</button>' : ''}
+            </div>
+          `;
+          const btnEmpty = document.getElementById('empty-nuevo-pedido');
+          if (btnEmpty) btnEmpty.onclick = () => abrirModalPedido();
+          return;
+        }
+
+        contenedor.innerHTML = lista.map((ped) => {
+          const cli = estado.clientes.find((c) => c.id === ped.clienteId);
+          const infoEstado = ESTADOS_PEDIDO[ped.estado] || ESTADOS_PEDIDO.recibido;
+          const claseAnim = ped.id === idPedidoAnimadoNuevo
+            ? 'anim-pedido-nuevo'
+            : (ped.id === idPedidoAnimadoEstado ? 'anim-cambio-estado' : '');
+
+          const enlaceWa = cli ? construirEnlaceWhatsApp(
+            cli.prefijo,
+            cli.telefono,
+            `¡Hola ${cli.nombre}! Te saludamos de *${estado.config.nombreTienda}*. Tu pedido *${ped.numero}* por *${formatearMoneda(ped.total)}* ya está listo para que pases a retirarlo. ¡Gracias por tu preferencia!`
+          ) : null;
+
+          const detalleHtml = (ped.items || []).map((it) => `
+            <li>
+              <span>${it.cantidad}x ${escaparHtml(it.nombre)}</span>
+              <span style="font-weight:600; color:var(--gris-dato);">${formatearMoneda(it.cantidad * it.precioUnitario)}</span>
+            </li>
+          `).join('');
+
+          return `
+            <article class="order-card ${claseAnim}" data-pedido-id="${ped.id}">
+              <div class="order-top">
+                <div>
+                  <div class="order-num">${escaparHtml(ped.numero)}</div>
+                  <div class="order-date">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    ${formatearFecha(ped.fecha)}
+                  </div>
+                </div>
+                <span class="badge badge-${ped.estado}">${escaparHtml(infoEstado.etiqueta)}</span>
+              </div>
+
+              <div class="order-client">
+                <div>
+                  <div class="order-client-name">${escaparHtml(cli ? cli.nombre : 'Cliente eliminado')}</div>
+                  <div class="order-client-phone">${cli ? escaparHtml(`${cli.prefijo} ${cli.telefono}`) : 'Sin teléfono registrado'}</div>
+                </div>
+                <span class="monto-destacado">${formatearMoneda(ped.total)}</span>
+              </div>
+
+              <div class="order-detail">
+                <ul>${detalleHtml}</ul>
+                ${ped.notas ? `<div class="order-notes">Nota: ${escaparHtml(ped.notas)}</div>` : ''}
+              </div>
+
+              <div class="order-bottom">
+                <div class="order-actions">
+                  ${ped.estado === 'listo' && enlaceWa ? `
+                    <a href="${enlaceWa}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm btn-grow">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                      </svg>
+                      Avisar pedido listo
+                    </a>` : ''}
+
+                  ${infoEstado.siguiente ? `
+                    <button type="button" class="btn btn-primary btn-sm btn-grow" data-avanzar-pedido="${ped.id}">
+                      ${escaparHtml(infoEstado.textoAvance)}
+                    </button>` : ''}
+
+                  <select class="select-control" data-cambiar-estado="${ped.id}" style="width:auto; padding:6px 10px; font-size:0.78rem;" aria-label="Cambiar estado del pedido">
+                    <option value="recibido" ${ped.estado === 'recibido' ? 'selected' : ''}>Recibido</option>
+                    <option value="en_preparacion" ${ped.estado === 'en_preparacion' ? 'selected' : ''}>En preparación</option>
+                    <option value="listo" ${ped.estado === 'listo' ? 'selected' : ''}>Listo para entregar</option>
+                    <option value="entregado" ${ped.estado === 'entregado' ? 'selected' : ''}>Entregado</option>
+                  </select>
+
+                  <button type="button" class="btn-icon" data-editar-pedido="${ped.id}" title="Editar pedido" aria-label="Editar pedido">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                  </button>
+
+                  <button type="button" class="btn-icon danger" data-borrar-pedido="${ped.id}" title="Eliminar pedido" aria-label="Eliminar pedido">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6"/>
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Limpiar banderas de animación tras renderizar
+        idPedidoAnimadoNuevo = null;
+        idPedidoAnimadoEstado = null;
+
+        contenedor.querySelectorAll('[data-avanzar-pedido]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ped = estado.pedidos.find((p) => p.id === btn.dataset.avanzarPedido);
+            if (!ped) return;
+            const siguiente = ESTADOS_PEDIDO[ped.estado]?.siguiente;
+            if (siguiente) actualizarEstadoPedido(ped.id, siguiente);
+          });
+        });
+
+        contenedor.querySelectorAll('[data-cambiar-estado]').forEach((sel) => {
+          sel.addEventListener('change', () => actualizarEstadoPedido(sel.dataset.cambiarEstado, sel.value));
+        });
+
+        contenedor.querySelectorAll('[data-editar-pedido]').forEach((btn) => {
+          btn.addEventListener('click', () => abrirModalPedido(btn.dataset.editarPedido));
+        });
+
+        contenedor.querySelectorAll('[data-borrar-pedido]').forEach((btn) => {
+          btn.addEventListener('click', () => eliminarPedidoConConfirmacion(btn.dataset.borrarPedido));
+        });
+      }
+
+      function actualizarEstadoPedido(pedidoId, nuevoEstado) {
+        const ped = estado.pedidos.find((p) => p.id === pedidoId);
+        if (!ped || ped.estado === nuevoEstado) return;
+        ped.estado = nuevoEstado;
+        idPedidoAnimadoEstado = ped.id;
+        guardarDatos();
+        renderizarTodo();
+        mostrarToast(`${ped.numero} actualizado a "${ESTADOS_PEDIDO[nuevoEstado].etiqueta}".`, 'exito');
+      }
+
+      function abrirModalPedido(pedidoId = null) {
+        const pedidoEdit = pedidoId ? estado.pedidos.find((p) => p.id === pedidoId) : null;
+
+        if (estado.clientes.length === 0) {
+          mostrarToast('Registra primero al menos un cliente.', 'alerta');
+          cambiarVista('clientes');
+          return;
+        }
+        if (estado.productos.length === 0) {
+          mostrarToast('Registra primero productos en el catálogo.', 'alerta');
+          cambiarVista('productos');
+          return;
+        }
+
+        const primerConStock = estado.productos.find((p) => p.existencias > 0) || estado.productos[0];
+        let lineas = pedidoEdit && pedidoEdit.items?.length
+          ? pedidoEdit.items.map((it) => ({ productoId: it.productoId, cantidad: it.cantidad }))
+          : [{ productoId: primerConStock.id, cantidad: 1 }];
+
+        abrirModal({
+          titulo: pedidoEdit ? `Editar pedido ${pedidoEdit.numero}` : `Nuevo pedido (ORD-${estado.correlativoOrden})`,
+          htmlCuerpo: `
+            <form id="form-pedido" novalidate style="display:flex; flex-direction:column; gap:12px;">
+              <div class="form-row-2">
+                <div class="form-group" id="fg-ped-cliente">
+                  <label class="form-label" for="ped-cliente">Cliente *</label>
+                  <select class="select-control" id="ped-cliente">
+                    ${estado.clientes.map((c) => `<option value="${c.id}" ${pedidoEdit && pedidoEdit.clienteId === c.id ? 'selected' : ''}>${escaparHtml(c.nombre)} (${escaparHtml(c.prefijo)} ${escaparHtml(c.telefono)})</option>`).join('')}
+                  </select>
+                  <span class="form-error">Selecciona un cliente.</span>
+                </div>
+
+                <div class="form-group" id="fg-ped-fecha">
+                  <label class="form-label" for="ped-fecha">Fecha *</label>
+                  <input type="date" class="input-control" id="ped-fecha" value="${pedidoEdit ? escaparHtml(pedidoEdit.fecha) : obtenerFechaHoyISO()}" />
+                  <span class="form-error">Selecciona una fecha válida.</span>
+                </div>
+              </div>
+
+              <div class="form-group" id="fg-ped-items">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <label class="form-label">Detalle del pedido *</label>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-agregar-linea">+ Agregar producto</button>
+                </div>
+                <div class="order-items-builder" id="contenedor-lineas-pedido"></div>
+                <span class="form-error">Revisa las cantidades y existencias disponibles.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ped-notas">Notas adicionales (opcional)</label>
+                <input type="text" class="input-control" id="ped-notas" value="${escaparHtml(pedidoEdit?.notas || '')}" placeholder="Ej. Rebanar pan, entrega en caja..." />
+              </div>
+
+              <div class="order-total-banner">
+                <span>Importe total</span>
+                <span id="ped-total-calculado" style="font-size:1.15rem;">${formatearMoneda(0)}</span>
+              </div>
+            </form>
+          `,
+          htmlPie: `
+            <button type="button" class="btn btn-slate" id="btn-ped-cancelar">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="btn-ped-guardar">${pedidoEdit ? 'Guardar cambios' : 'Recibir pedido'}</button>
+          `,
+          alAbrir: () => {
+            const contLineas = document.getElementById('contenedor-lineas-pedido');
+            const spanTotal = document.getElementById('ped-total-calculado');
+
+            function recalcularTotal() {
+              const total = lineas.reduce((acc, l) => {
+                const p = estado.productos.find((x) => x.id === l.productoId);
+                return acc + (p ? p.precio * (Number(l.cantidad) || 0) : 0);
+              }, 0);
+              spanTotal.textContent = formatearMoneda(total);
+              return total;
+            }
+
+            function pintarLineas() {
+              contLineas.innerHTML = lineas.map((linea, idx) => `
+                <div class="order-line-row">
+                  <select class="select-control" data-linea-prod="${idx}">
+                    ${estado.productos.map((p) => {
+                      const cantPrevia = pedidoEdit
+                        ? (pedidoEdit.items || []).filter((it) => it.productoId === p.id).reduce((s, it) => s + it.cantidad, 0)
+                        : 0;
+                      const dispReal = p.existencias + cantPrevia;
+                      return `
+                        <option value="${p.id}" ${p.id === linea.productoId ? 'selected' : ''}>
+                          ${escaparHtml(p.nombre)} · ${formatearMoneda(p.precio)} (Disp: ${dispReal})
+                        </option>
+                      `;
+                    }).join('')}
+                  </select>
+                  <input type="number" min="1" step="1" class="input-control" data-linea-cant="${idx}" value="${linea.cantidad}" />
+                  <button type="button" class="btn-icon danger" data-linea-quitar="${idx}" title="Quitar línea" ${lineas.length === 1 ? 'disabled style="opacity:0.4;"' : ''}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
+              `).join('');
+
+              contLineas.querySelectorAll('[data-linea-prod]').forEach((sel) => {
+                sel.addEventListener('change', () => {
+                  lineas[Number(sel.dataset.lineaProd)].productoId = sel.value;
+                  recalcularTotal();
+                });
+              });
+
+              contLineas.querySelectorAll('[data-linea-cant]').forEach((inp) => {
+                inp.addEventListener('input', () => {
+                  lineas[Number(inp.dataset.lineaCant)].cantidad = parseInt(inp.value, 10) || 0;
+                  recalcularTotal();
+                });
+              });
+
+              contLineas.querySelectorAll('[data-linea-quitar]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                  if (lineas.length <= 1) return;
+                  lineas.splice(Number(btn.dataset.lineaQuitar), 1);
+                  pintarLineas();
+                });
+              });
+
+              recalcularTotal();
+            }
+
+            pintarLineas();
+
+            document.getElementById('btn-agregar-linea').onclick = () => {
+              const pDisp = estado.productos.find((p) => p.existencias > 0) || estado.productos[0];
+              lineas.push({ productoId: pDisp.id, cantidad: 1 });
+              pintarLineas();
+            };
+
+            document.getElementById('btn-ped-cancelar').onclick = cerrarModal;
+            document.getElementById('btn-ped-guardar').onclick = () => {
+              const clienteId = document.getElementById('ped-cliente').value;
+              const fecha = document.getElementById('ped-fecha').value;
+              const notas = document.getElementById('ped-notas').value.trim();
+
+              const okCli = validarGrupo('fg-ped-cliente', Boolean(clienteId));
+              const okFecha = validarGrupo('fg-ped-fecha', Boolean(fecha));
+              if (!okCli || !okFecha) return;
+
+              const requeridoPorProducto = {};
+              for (const l of lineas) {
+                if (!l.productoId || !Number.isInteger(l.cantidad) || l.cantidad < 1) {
+                  validarGrupo('fg-ped-items', false, 'Todas las cantidades deben ser números enteros mayores a 0.');
+                  return;
+                }
+                requeridoPorProducto[l.productoId] = (requeridoPorProducto[l.productoId] || 0) + l.cantidad;
+              }
+
+              const previoPorProducto = {};
+              if (pedidoEdit) {
+                for (const it of (pedidoEdit.items || [])) {
+                  previoPorProducto[it.productoId] = (previoPorProducto[it.productoId] || 0) + it.cantidad;
+                }
+              }
+
+              for (const [prodId, cantReq] of Object.entries(requeridoPorProducto)) {
+                const prod = estado.productos.find((p) => p.id === prodId);
+                const dispReal = (prod ? prod.existencias : 0) + (previoPorProducto[prodId] || 0);
+                if (!prod || cantReq > dispReal) {
+                  validarGrupo(
+                    'fg-ped-items',
+                    false,
+                    `Existencias insuficientes para "${prod ? prod.nombre : 'producto'}" (disponibles: ${dispReal}).`
+                  );
+                  return;
+                }
+              }
+              validarGrupo('fg-ped-items', true);
+
+              const itemsFinales = lineas.map((l) => {
+                const p = estado.productos.find((x) => x.id === l.productoId);
+                return {
+                  productoId: p.id,
+                  nombre: p.nombre,
+                  cantidad: l.cantidad,
+                  precioUnitario: Number(p.precio)
+                };
+              });
+
+              const totalCalculado = Number(itemsFinales.reduce((acc, it) => acc + it.cantidad * it.precioUnitario, 0).toFixed(2));
+
+              if (pedidoEdit) {
+                // Reconciliar diferencias de inventario al editar un pedido
+                const todosIds = new Set([...Object.keys(previoPorProducto), ...Object.keys(requeridoPorProducto)]);
+                for (const prodId of todosIds) {
+                  const prod = estado.productos.find((p) => p.id === prodId);
+                  if (!prod) continue;
+                  const delta = (requeridoPorProducto[prodId] || 0) - (previoPorProducto[prodId] || 0);
+                  if (delta !== 0) {
+                    prod.existencias -= delta;
+                    estado.movimientos.unshift({
+                      id: generarId('mov'),
+                      fecha,
+                      productoId: prod.id,
+                      productoNombre: prod.nombre,
+                      tipo: delta > 0 ? 'salida' : 'entrada',
+                      cantidad: Math.abs(delta),
+                      motivo: `Ajuste por edición de pedido ${pedidoEdit.numero}`
+                    });
+                  }
+                }
+
+                pedidoEdit.clienteId = clienteId;
+                pedidoEdit.fecha = fecha;
+                pedidoEdit.items = itemsFinales;
+                pedidoEdit.notas = notas;
+                pedidoEdit.total = totalCalculado;
+
+                guardarDatos();
+                cerrarModal();
+                renderizarTodo();
+                mostrarToast(`Pedido ${pedidoEdit.numero} actualizado (${formatearMoneda(totalCalculado)}).`, 'exito');
+                return;
+              }
+
+              const numeroOrden = `ORD-${estado.correlativoOrden}`;
+              estado.correlativoOrden += 1;
+
+              for (const [prodId, cantReq] of Object.entries(requeridoPorProducto)) {
+                const prod = estado.productos.find((p) => p.id === prodId);
+                prod.existencias -= cantReq;
+                estado.movimientos.unshift({
+                  id: generarId('mov'),
+                  fecha,
+                  productoId: prod.id,
+                  productoNombre: prod.nombre,
+                  tipo: 'salida',
+                  cantidad: cantReq,
+                  motivo: `Salida por pedido ${numeroOrden}`
+                });
+              }
+
+              const nuevoPedido = {
+                id: generarId('ped'),
+                numero: numeroOrden,
+                fecha,
+                clienteId,
+                estado: 'recibido',
+                items: itemsFinales,
+                notas,
+                total: totalCalculado
+              };
+
+              estado.pedidos.unshift(nuevoPedido);
+              idPedidoAnimadoNuevo = nuevoPedido.id;
+              guardarDatos();
+              cerrarModal();
+
+              if (vistaActual !== 'pedidos') {
+                cambiarVista('pedidos');
+              } else {
+                renderizarTodo();
+              }
+              mostrarToast(`Pedido ${numeroOrden} recibido (${formatearMoneda(totalCalculado)}).`, 'exito');
+            };
+          }
+        });
+      }
+
+      function eliminarPedidoConConfirmacion(pedidoId) {
+        const ped = estado.pedidos.find((p) => p.id === pedidoId);
+        if (!ped) return;
+        abrirModalConfirmacion({
+          titulo: 'Eliminar pedido',
+          mensaje: `¿Seguro que deseas eliminar el pedido ${ped.numero}? Esta acción no se puede deshacer.`,
+          textoConfirmar: 'Sí, eliminar',
+          esPeligro: true,
+          alConfirmar: () => {
+            estado.pedidos = estado.pedidos.filter((p) => p.id !== pedidoId);
+            guardarDatos();
+            renderizarTodo();
+            mostrarToast(`Pedido ${ped.numero} eliminado.`, 'info');
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         11. CONFIGURACIÓN, EXPORTACIÓN E IMPORTACIÓN JSON
+         -------------------------------------------------------------------- */
+      function renderizarConfig() {
+        document.getElementById('cfg-tienda').value = estado.config.nombreTienda || '';
+        document.getElementById('cfg-dueno').value = estado.config.nombreDueno || '';
+        const monedasPredef = ['$', '₡', 'Q', 'L', 'S/', '€'];
+        const selMoneda = document.getElementById('cfg-moneda');
+        const inputOtra = document.getElementById('cfg-moneda-otra');
+        const actual = estado.config.moneda || '$';
+
+        if (monedasPredef.includes(actual)) {
+          selMoneda.value = actual;
+          inputOtra.style.display = 'none';
+          inputOtra.value = '';
+        } else {
+          selMoneda.value = 'otra';
+          inputOtra.style.display = 'block';
+          inputOtra.value = actual;
+        }
+      }
+
+      document.getElementById('cfg-moneda').addEventListener('change', (e) => {
+        const inputOtra = document.getElementById('cfg-moneda-otra');
+        inputOtra.style.display = e.target.value === 'otra' ? 'block' : 'none';
+        if (e.target.value === 'otra') inputOtra.focus();
+      });
+
+      document.getElementById('form-config').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const tienda = document.getElementById('cfg-tienda').value.trim();
+        const dueno = document.getElementById('cfg-dueno').value.trim();
+        const selMoneda = document.getElementById('cfg-moneda').value;
+        const monedaOtra = document.getElementById('cfg-moneda-otra').value.trim();
+        const moneda = selMoneda === 'otra' ? monedaOtra : selMoneda;
+
+        const okTienda = validarGrupo('fg-cfg-tienda', tienda.length >= 2);
+        const okDueno = validarGrupo('fg-cfg-dueno', dueno.length >= 2);
+        const okMoneda = validarGrupo('fg-cfg-moneda', Boolean(moneda) && moneda.length <= 6);
+        if (!okTienda || !okDueno || !okMoneda) return;
+
+        estado.config = { nombreTienda: tienda, nombreDueno: dueno, moneda };
+        guardarDatos();
+        renderizarTodo();
+        mostrarToast('Configuración guardada correctamente.', 'exito');
+      });
+
+      function exportarCopiaJSON() {
+        const payload = {
+          app: 'Manjar-Soft',
+          version: 1,
+          exportadoEl: formatearFecha(obtenerFechaHoyISO()),
+          datos: estado
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = `manjar-soft-respaldo-${obtenerFechaHoyISO()}.json`;
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+        URL.revokeObjectURL(url);
+        mostrarToast('Copia de seguridad JSON descargada.', 'exito');
+      }
+
+      function manejarArchivoImportacion(archivo) {
+        if (!archivo) return;
+        const lector = new FileReader();
+        lector.onload = (ev) => {
+          try {
+            const contenido = JSON.parse(ev.target.result);
+            const origen = contenido?.datos && typeof contenido.datos === 'object' ? contenido.datos : contenido;
+
+            if (!origen || !Array.isArray(origen.clientes) || !Array.isArray(origen.productos) || !Array.isArray(origen.pedidos)) {
+              mostrarToast('El archivo JSON no tiene una estructura válida de Manjar-Soft.', 'alerta');
+              return;
+            }
+
+            abrirModalConfirmacion({
+              titulo: 'Restaurar copia de seguridad',
+              mensaje: `Se importarán ${origen.clientes.length} clientes, ${origen.productos.length} productos y ${origen.pedidos.length} pedidos. Esto reemplazará los datos actuales.`,
+              textoConfirmar: 'Restaurar respaldo',
+              esPeligro: false,
+              alConfirmar: () => {
+                estado = {
+                  config: {
+                    nombreTienda: origen.config?.nombreTienda || 'Manjar-Soft',
+                    nombreDueno: origen.config?.nombreDueno || 'Propietario',
+                    moneda: origen.config?.moneda || '$'
+                  },
+                  clientes: origen.clientes,
+                  productos: origen.productos,
+                  movimientos: Array.isArray(origen.movimientos) ? origen.movimientos : [],
+                  pedidos: origen.pedidos,
+                  correlativoOrden: Number(origen.correlativoOrden) || 1001
+                };
+                guardarDatos();
+                renderizarTodo();
+                mostrarToast('Respaldo importado correctamente.', 'exito');
+              }
+            });
+          } catch (err) {
+            mostrarToast('No se pudo leer el archivo JSON seleccionado.', 'alerta');
+          }
+        };
+        lector.readAsText(archivo);
+      }
+
+      /* --------------------------------------------------------------------
+         12. RENDERIZADO GLOBAL Y ENLACE DE EVENTOS
+         -------------------------------------------------------------------- */
+      function renderizarTodo() {
+        renderizarCabeceraYBadges();
+        renderizarPanel();
+        renderizarPedidos();
+        renderizarProductos();
+        renderizarClientes();
+        renderizarConfig();
+      }
+
+      // Botones principales de acción
+      document.getElementById('btn-header-nuevo-pedido').addEventListener('click', () => abrirModalPedido());
+      document.getElementById('btn-nuevo-pedido').addEventListener('click', () => abrirModalPedido());
+      document.getElementById('btn-nuevo-cliente').addEventListener('click', () => abrirModalCliente());
+      document.getElementById('btn-nuevo-producto').addEventListener('click', () => abrirModalProducto());
+      document.getElementById('btn-registrar-movimiento').addEventListener('click', () => abrirModalMovimiento());
+      document.getElementById('btn-panel-cargar-ejemplo').addEventListener('click', solicitarCargarEjemplo);
+      document.getElementById('btn-cargar-ejemplo').addEventListener('click', solicitarCargarEjemplo);
+      document.getElementById('btn-exportar-json').addEventListener('click', exportarCopiaJSON);
+
+      const inputImportar = document.getElementById('input-importar-json');
+      document.getElementById('btn-importar-json').addEventListener('click', () => {
+        inputImportar.value = '';
+        inputImportar.click();
+      });
+      inputImportar.addEventListener('change', (e) => manejarArchivoImportacion(e.target.files[0]));
+
+      document.getElementById('btn-limpiar-todo').addEventListener('click', () => {
+        abrirModalConfirmacion({
+          titulo: 'Vaciar todos los datos',
+          mensaje: 'Se eliminarán todos los clientes, productos, movimientos y pedidos guardados en este navegador.',
+          textoConfirmar: 'Sí, vaciar todo',
+          esPeligro: true,
+          alConfirmar: () => {
+            const configActual = { ...estado.config };
+            estado = crearEstadoInicial();
+            estado.config = configActual;
+            guardarDatos();
+            renderizarTodo();
+            mostrarToast('Todos los datos operativos fueron eliminados.', 'info');
+          }
+        });
+      });
+
+      // Buscadores y filtros en tiempo real
+      document.getElementById('buscar-clientes').addEventListener('input', renderizarClientes);
+      document.getElementById('buscar-productos').addEventListener('input', renderizarProductos);
+      document.getElementById('buscar-pedidos').addEventListener('input', renderizarPedidos);
+      document.getElementById('orden-pedidos').addEventListener('change', (e) => {
+        ordenPedidos = e.target.value;
+        renderizarPedidos();
+      });
+
+      document.querySelectorAll('#filtros-estado-pedidos .chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          filtroEstadoPedidos = chip.dataset.estado;
+          document.querySelectorAll('#filtros-estado-pedidos .chip').forEach((c) => c.classList.toggle('activo', c === chip));
+          renderizarPedidos();
+        });
+      });
+
+      document.querySelectorAll('#filtros-stock-productos .chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          filtroStockProductos = chip.dataset.stock;
+          document.querySelectorAll('#filtros-stock-productos .chip').forEach((c) => c.classList.toggle('activo', c === chip));
+          renderizarProductos();
+        });
+      });
+
+      // Inicialización de la aplicación
+      cargarDatos();
+      renderizarTodo();
+    })();
+  </script>
+</body>
+</html>
