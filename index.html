@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E3A5F" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Manjar-Soft" />
   <title>Manjar-Soft | Gestión de Panadería</title>
+
+  <!-- Manifiesto e iconos PWA -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 
   <!-- Tipografía Poppins desde Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,6 +29,8 @@
       --beige-suave: #EFE7D8;
       --beige-tarjeta: #FFFDF9;
       --beige-borde: #E4DAC8;
+      --superficie-input: #FFFFFF;
+      --superficie-detalle: #FFFFFF;
 
       /* Gama de azules profesionales */
       --azul-primario: #1E3A5F;
@@ -59,6 +70,258 @@
       --sombra-nav: 0 -4px 18px rgba(30, 58, 95, 0.09);
       --transicion: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       --alto-nav-movil: 70px;
+    }
+
+    /* Variables para Modo Oscuro */
+    body.tema-oscuro {
+      --beige-fondo: #0F172A;
+      --beige-suave: #1E293B;
+      --beige-tarjeta: #172336;
+      --beige-borde: #2A3A52;
+      --superficie-input: #101B2D;
+      --superficie-detalle: #111D30;
+
+      --azul-primario: #93C5FD;
+      --azul-medio: #60A5FA;
+      --azul-acento: #38BDF8;
+      --azul-suave: #1E324D;
+      --azul-borde: #2F4B70;
+
+      --gris-oscuro: #F3EFE6;
+      --gris-dato: #E2E8F0;
+      --gris-medio: #94A3B8;
+      --gris-suave: #64748B;
+      --gris-fondo: #1E293B;
+      --gris-borde: #334155;
+
+      --estado-recibido-bg: #1E3A5F;
+      --estado-recibido-fg: #BFDBFE;
+      --estado-preparacion-bg: #451A03;
+      --estado-preparacion-fg: #FDE68A;
+      --estado-listo-bg: #064E3B;
+      --estado-listo-fg: #A7F3D0;
+      --estado-entregado-bg: #334155;
+      --estado-entregado-fg: #E2E8F0;
+      --peligro-bg: #450A0A;
+      --peligro-fg: #FCA5A5;
+
+      --sombra-suave: 0 4px 16px rgba(0, 0, 0, 0.32);
+      --sombra-media: 0 8px 26px rgba(0, 0, 0, 0.44);
+      --sombra-nav: 0 -4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    body.tema-oscuro .app-header {
+      background: linear-gradient(135deg, #0B192C 0%, #162D4C 100%);
+    }
+
+    body.tema-oscuro .brand-logo {
+      background-color: #1E324D;
+      color: #F3EFE6;
+    }
+
+    body.tema-oscuro .header-action {
+      background-color: #1E324D;
+      color: #F3EFE6;
+      border: 1px solid #2F4B70;
+    }
+
+    body.tema-oscuro .btn-primary {
+      background-color: #2563EB;
+      color: #FFFFFF;
+    }
+
+    body.tema-oscuro .btn-primary:hover {
+      background-color: #3B82F6;
+    }
+
+    body.tema-oscuro .nav-btn.activo {
+      color: #93C5FD;
+    }
+
+    body.tema-oscuro .nav-badge {
+      background-color: #2563EB;
+      color: #FFFFFF;
+    }
+
+    body.tema-oscuro .client-avatar {
+      background-color: #2563EB;
+      color: #FFFFFF;
+    }
+
+    /* Interruptor de modo oscuro */
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: background-color var(--transicion), transform var(--transicion);
+    }
+
+    .theme-switch-btn:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background-color: var(--gris-fondo);
+      border: 1px solid var(--gris-borde);
+      border-radius: var(--radio-sm);
+    }
+
+    .switch-toggle {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      background-color: var(--gris-suave);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color var(--transicion);
+    }
+
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      transition: transform var(--transicion);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .switch-toggle input:checked + .switch-slider {
+      background-color: #2563EB;
+    }
+
+    .switch-toggle input:checked + .switch-slider::before {
+      transform: translateX(22px);
+    }
+
+    /* Gráfico de barras Top 3 últimos 6 meses */
+    .chart-card {
+      margin-top: 16px;
+    }
+
+    .chart-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      min-width: 480px;
+      height: auto;
+      display: block;
+    }
+
+    .chart-bar {
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .chart-bar:hover {
+      opacity: 0.85;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--beige-borde);
+    }
+
+    .chart-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--gris-dato);
+      font-weight: 500;
+    }
+
+    .chart-legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .chart-tooltip {
+      font-size: 0.78rem;
+      color: var(--azul-primario);
+      background-color: var(--azul-suave);
+      border: 1px solid var(--azul-borde);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .estado-bloqueado-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--gris-medio);
+      background-color: var(--gris-fondo);
+      border: 1px solid var(--gris-borde);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .status-offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .status-offline-pill.online {
+      background-color: var(--estado-listo-bg);
+      color: var(--estado-listo-fg);
+    }
+
+    .status-offline-pill.offline {
+      background-color: var(--estado-preparacion-bg);
+      color: var(--estado-preparacion-fg);
     }
 
     /* ==========================================================================
@@ -630,7 +893,7 @@
 
     .input-control, .select-control, .textarea-control {
       width: 100%;
-      background-color: #FFFFFF;
+      background-color: var(--superficie-input);
       border: 1.5px solid var(--beige-borde);
       border-radius: var(--radio-sm);
       padding: 10px 12px;
@@ -751,7 +1014,7 @@
     .order-detail {
       font-size: 0.82rem;
       color: var(--gris-dato);
-      background-color: #FFFFFF;
+      background-color: var(--superficie-detalle);
       border: 1px solid var(--beige-borde);
       border-radius: var(--radio-sm);
       padding: 9px 11px;
@@ -1368,13 +1631,22 @@
         </div>
       </div>
 
-      <button type="button" class="header-action" id="btn-header-nuevo-pedido">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-        </svg>
-        <span>Nuevo pedido</span>
-      </button>
+      <div class="header-controls">
+        <button type="button" class="theme-switch-btn" id="btn-toggle-tema" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
+          <svg id="icono-tema-header" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="texto-tema-header">Oscuro</span>
+        </button>
+
+        <button type="button" class="header-action" id="btn-header-nuevo-pedido">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Nuevo pedido</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1492,6 +1764,26 @@
           </div>
           <div id="panel-lista-alertas"></div>
         </div>
+      </div>
+
+      <!-- Gráfico de barras: Top 3 productos más vendidos en cada uno de los últimos 6 meses -->
+      <div class="card chart-card">
+        <div class="section-head" style="margin-bottom: 8px;">
+          <div>
+            <h2 class="section-title" style="font-size: 0.98rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              Top 3 productos más vendidos (últimos 6 meses)
+            </h2>
+            <p class="section-subtitle">Unidades vendidas por mes según los pedidos registrados</p>
+          </div>
+        </div>
+        <div class="chart-tooltip" id="grafico-tooltip">Toca o pasa el cursor sobre una barra para ver el detalle exacto.</div>
+        <div class="chart-wrapper" id="grafico-top-productos"></div>
+        <div class="chart-legend" id="grafico-leyenda"></div>
       </div>
     </section>
 
@@ -1672,6 +1964,38 @@
               Guardar configuración
             </button>
           </form>
+
+          <hr style="border: none; border-top: 1px solid var(--beige-borde); margin: 14px 0;" />
+
+          <!-- Interruptor de modo oscuro y estado PWA -->
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="switch-row">
+              <div>
+                <div style="font-size:0.86rem; font-weight:600; color:var(--gris-oscuro);">Modo oscuro</div>
+                <div style="font-size:0.74rem; color:var(--gris-medio);">Se recuerda automáticamente en este dispositivo</div>
+              </div>
+              <label class="switch-toggle" aria-label="Activar modo oscuro">
+                <input type="checkbox" id="switch-modo-oscuro" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="switch-row">
+              <div>
+                <div style="font-size:0.86rem; font-weight:600; color:var(--gris-oscuro);">App móvil (PWA)</div>
+                <div style="font-size:0.74rem; color:var(--gris-medio);" id="pwa-estado-texto">Disponible para instalar y usar sin conexión</div>
+              </div>
+              <span class="status-offline-pill online" id="estado-conexion-pill">En línea</span>
+            </div>
+
+            <button type="button" class="btn btn-secondary" id="btn-instalar-pwa">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+              <span id="texto-btn-pwa">Instalar app en el dispositivo</span>
+            </button>
+          </div>
         </div>
 
         <!-- Copia de seguridad y datos de prueba -->
@@ -1807,6 +2131,10 @@
          1. CONSTANTES, ESTADOS E ILUSTRACIONES SVG DE PANADERÍA
          -------------------------------------------------------------------- */
       const CLAVE_STORAGE = 'manjar_soft_datos_v1';
+      const CLAVE_TEMA = 'manjar_soft_tema_v1';
+
+      const PALETA_GRAFICO = ['#2B547E', '#D98A3C', '#16A34A', '#64748B', '#3B82F6', '#B45309'];
+      const NOMBRES_MESES_CORTOS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
       const ESTADOS_PEDIDO = {
         recibido: { etiqueta: 'Recibido', orden: 1, siguiente: 'en_preparacion', textoAvance: 'Iniciar preparación' },
@@ -1941,10 +2269,15 @@
       }
 
       function obtenerFechaHoyISO() {
-        const hoy = new Date();
-        const anio = hoy.getFullYear();
-        const mes = String(hoy.getMonth() + 1).padStart(2, '0');
-        const dia = String(hoy.getDate()).padStart(2, '0');
+        return obtenerFechaSumandoDiasISO(0);
+      }
+
+      function obtenerFechaSumandoDiasISO(dias) {
+        const d = new Date();
+        d.setDate(d.getDate() + dias);
+        const anio = d.getFullYear();
+        const mes = String(d.getMonth() + 1).padStart(2, '0');
+        const dia = String(d.getDate()).padStart(2, '0');
         return `${anio}-${mes}-${dia}`;
       }
 
@@ -2120,6 +2453,16 @@
           return `${a}-${m}-${dia}`;
         };
 
+        const fechaMesRelativo = (mesesAtras, diaFijo = 12) => {
+          const d = new Date(hoy.getFullYear(), hoy.getMonth() - mesesAtras, 1);
+          const ultimoDia = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+          const diaSeguro = Math.min(diaFijo, ultimoDia);
+          const a = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, '0');
+          const dia = String(diaSeguro).padStart(2, '0');
+          return `${a}-${m}-${dia}`;
+        };
+
         const clientesEjemplo = [
           { id: 'cli_1', nombre: 'Lucía Fernández', prefijo: '+506', telefono: '88142230', notas: 'Prefiere baguettes bien doradas y pan sin ajonjolí.' },
           { id: 'cli_2', nombre: 'Carlos Mendoza', prefijo: '+506', telefono: '70239911', notas: 'Dueño de Cafetería El Grano. Retira a las 8:00 a.m.' },
@@ -2212,6 +2555,78 @@
         ];
 
         const pedidosEjemplo = [
+          // Pedidos históricos entregados de los últimos 5 meses para alimentar el gráfico de 6 meses
+          {
+            id: 'ped_hist_5',
+            numero: 'ORD-0995',
+            fecha: fechaMesRelativo(5, 14),
+            clienteId: 'cli_2',
+            estado: 'entregado',
+            items: [
+              { productoId: 'prod_1', nombre: 'Baguette Rústica', cantidad: 16, precioUnitario: 2.75 },
+              { productoId: 'prod_2', nombre: 'Croissant de Mantequilla', cantidad: 12, precioUnitario: 2.25 },
+              { productoId: 'prod_4', nombre: 'Concha de Vainilla', cantidad: 9, precioUnitario: 1.80 }
+            ],
+            notas: 'Pedido mensual de cafetería.',
+            total: 87.20
+          },
+          {
+            id: 'ped_hist_4',
+            numero: 'ORD-0996',
+            fecha: fechaMesRelativo(4, 18),
+            clienteId: 'cli_4',
+            estado: 'entregado',
+            items: [
+              { productoId: 'prod_2', nombre: 'Croissant de Mantequilla', cantidad: 20, precioUnitario: 2.25 },
+              { productoId: 'prod_5', nombre: 'Rol de Canela Glaseado', cantidad: 14, precioUnitario: 3.10 },
+              { productoId: 'prod_3', nombre: 'Hogaza Masa Madre', cantidad: 8, precioUnitario: 5.50 }
+            ],
+            notas: 'Evento corporativo matutino.',
+            total: 132.40
+          },
+          {
+            id: 'ped_hist_3',
+            numero: 'ORD-0997',
+            fecha: fechaMesRelativo(3, 10),
+            clienteId: 'cli_6',
+            estado: 'entregado',
+            items: [
+              { productoId: 'prod_5', nombre: 'Rol de Canela Glaseado', cantidad: 22, precioUnitario: 3.10 },
+              { productoId: 'prod_1', nombre: 'Baguette Rústica', cantidad: 15, precioUnitario: 2.75 },
+              { productoId: 'prod_6', nombre: 'Pastelito de Guayaba y Queso', cantidad: 11, precioUnitario: 2.40 }
+            ],
+            notas: 'Bandejas surtidas para reunión.',
+            total: 135.85
+          },
+          {
+            id: 'ped_hist_2',
+            numero: 'ORD-0998',
+            fecha: fechaMesRelativo(2, 20),
+            clienteId: 'cli_7',
+            estado: 'entregado',
+            items: [
+              { productoId: 'prod_3', nombre: 'Hogaza Masa Madre', cantidad: 14, precioUnitario: 5.50 },
+              { productoId: 'prod_2', nombre: 'Croissant de Mantequilla', cantidad: 18, precioUnitario: 2.25 },
+              { productoId: 'prod_4', nombre: 'Concha de Vainilla', cantidad: 12, precioUnitario: 1.80 }
+            ],
+            notas: 'Empaque individual.',
+            total: 139.10
+          },
+          {
+            id: 'ped_hist_1',
+            numero: 'ORD-0999',
+            fecha: fechaMesRelativo(1, 15),
+            clienteId: 'cli_8',
+            estado: 'entregado',
+            items: [
+              { productoId: 'prod_1', nombre: 'Baguette Rústica', cantidad: 19, precioUnitario: 2.75 },
+              { productoId: 'prod_4', nombre: 'Concha de Vainilla', cantidad: 16, precioUnitario: 1.80 },
+              { productoId: 'prod_5', nombre: 'Rol de Canela Glaseado', cantidad: 13, precioUnitario: 3.10 }
+            ],
+            notas: 'Entregado sin novedades.',
+            total: 121.35
+          },
+          // Pedidos recientes del mes actual
           {
             id: 'ped_1',
             numero: 'ORD-1001',
@@ -2228,7 +2643,7 @@
           {
             id: 'ped_2',
             numero: 'ORD-1002',
-            fecha: fechaRelativa(1),
+            fecha: fechaRelativa(0),
             clienteId: 'cli_1',
             estado: 'listo',
             items: [
@@ -2393,6 +2808,150 @@
             btn.addEventListener('click', () => abrirModalMovimiento(btn.dataset.reordenRapido, 'entrada'));
           });
         }
+
+        renderizarGraficoTopProductos();
+      }
+
+      /* Gráfico de barras SVG con los 3 productos más vendidos en cada uno de los últimos 6 meses */
+      function renderizarGraficoTopProductos() {
+        const contGrafico = document.getElementById('grafico-top-productos');
+        const contLeyenda = document.getElementById('grafico-leyenda');
+        const tooltip = document.getElementById('grafico-tooltip');
+        if (!contGrafico || !contLeyenda) return;
+
+        const hoy = new Date();
+        const meses = [];
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(hoy.getFullYear(), hoy.getMonth() - i, 1);
+          const clave = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+          const etiqueta = `${NOMBRES_MESES_CORTOS[d.getMonth()]} ${String(d.getFullYear()).slice(-2)}`;
+          meses.push({ clave, etiqueta, top3: [] });
+        }
+
+        // Acumular cantidades vendidas por mes y producto
+        const ventasPorMes = {};
+        meses.forEach((m) => { ventasPorMes[m.clave] = {}; });
+
+        estado.pedidos.forEach((ped) => {
+          const claveMes = (ped.fecha || '').slice(0, 7);
+          if (!ventasPorMes[claveMes]) return;
+          (ped.items || []).forEach((it) => {
+            const nombreProd = it.nombre || 'Producto';
+            ventasPorMes[claveMes][nombreProd] = (ventasPorMes[claveMes][nombreProd] || 0) + (Number(it.cantidad) || 0);
+          });
+        });
+
+        let maxCantidad = 0;
+        const coloresPorProducto = new Map();
+
+        meses.forEach((m) => {
+          const ranking = Object.entries(ventasPorMes[m.clave])
+            .map(([nombre, cantidad]) => ({ nombre, cantidad }))
+            .sort((a, b) => b.cantidad - a.cantidad)
+            .slice(0, 3);
+
+          m.top3 = ranking;
+          ranking.forEach((item) => {
+            if (item.cantidad > maxCantidad) maxCantidad = item.cantidad;
+            if (!coloresPorProducto.has(item.nombre)) {
+              const color = PALETA_GRAFICO[coloresPorProducto.size % PALETA_GRAFICO.length];
+              coloresPorProducto.set(item.nombre, color);
+            }
+          });
+        });
+
+        if (maxCantidad === 0) {
+          contGrafico.innerHTML = `<p style="font-size:0.83rem; color:var(--gris-medio); padding:10px 0;">Aún no hay pedidos en los últimos 6 meses para graficar.</p>`;
+          contLeyenda.innerHTML = '';
+          tooltip.textContent = 'Crea pedidos o carga los datos de ejemplo para visualizar las tendencias mensuales.';
+          return;
+        }
+
+        tooltip.textContent = 'Toca o pasa el cursor sobre una barra para ver el detalle exacto.';
+
+        // Dimensiones del lienzo SVG
+        const ancho = 640;
+        const alto = 230;
+        const padIzq = 38;
+        const padDer = 14;
+        const padTop = 22;
+        const padInf = 34;
+        const anchoUtil = ancho - padIzq - padDer;
+        const altoUtil = alto - padTop - padInf;
+        const topeEscala = Math.max(4, Math.ceil(maxCantidad * 1.15));
+
+        let lineasGuia = '';
+        for (let paso = 0; paso <= 4; paso++) {
+          const valorTick = Math.round((topeEscala / 4) * paso);
+          const y = padTop + altoUtil - (altoUtil * (valorTick / topeEscala));
+          lineasGuia += `
+            <line x1="${padIzq}" y1="${y.toFixed(1)}" x2="${ancho - padDer}" y2="${y.toFixed(1)}" stroke="var(--beige-borde)" stroke-dasharray="${paso === 0 ? '' : '4 4'}" stroke-width="1"/>
+            <text x="${padIzq - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--gris-medio)">${valorTick}</text>
+          `;
+        }
+
+        const anchoGrupo = anchoUtil / meses.length;
+        const anchoBarra = 18;
+        const separacionBarras = 5;
+
+        let gruposSvg = '';
+        meses.forEach((mes, idx) => {
+          const centroX = padIzq + anchoGrupo * idx + anchoGrupo / 2;
+          const totalBarras = mes.top3.length;
+          const anchoTotalGrupo = totalBarras > 0 ? totalBarras * anchoBarra + (totalBarras - 1) * separacionBarras : 0;
+          const inicioX = centroX - anchoTotalGrupo / 2;
+
+          let barrasHtml = '';
+          if (totalBarras === 0) {
+            barrasHtml = `<text x="${centroX.toFixed(1)}" y="${(padTop + altoUtil - 8).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--gris-suave)">0</text>`;
+          } else {
+            mes.top3.forEach((item, bIdx) => {
+              const x = inicioX + bIdx * (anchoBarra + separacionBarras);
+              const alturaBarra = Math.max(4, (item.cantidad / topeEscala) * altoUtil);
+              const y = padTop + altoUtil - alturaBarra;
+              const color = coloresPorProducto.get(item.nombre);
+              const detalle = `${mes.etiqueta} · #${bIdx + 1} ${item.nombre}: ${item.cantidad} uds`;
+
+              barrasHtml += `
+                <g class="chart-bar" data-bar-info="${escaparHtml(detalle)}">
+                  <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${anchoBarra}" height="${alturaBarra.toFixed(1)}" rx="4" fill="${color}">
+                    <title>${escaparHtml(detalle)}</title>
+                  </rect>
+                  <text x="${(x + anchoBarra / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--gris-dato)">${item.cantidad}</text>
+                </g>
+              `;
+            });
+          }
+
+          gruposSvg += `
+            <g>
+              ${barrasHtml}
+              <text x="${centroX.toFixed(1)}" y="${(alto - 10).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--gris-medio)">${escaparHtml(mes.etiqueta)}</text>
+            </g>
+          `;
+        });
+
+        contGrafico.innerHTML = `
+          <svg class="chart-svg" viewBox="0 0 ${ancho} ${alto}" role="img" aria-label="Gráfico de barras de los 3 productos más vendidos en cada uno de los últimos 6 meses">
+            ${lineasGuia}
+            ${gruposSvg}
+          </svg>
+        `;
+
+        contGrafico.querySelectorAll('[data-bar-info]').forEach((barra) => {
+          const mostrarDetalle = () => {
+            tooltip.textContent = barra.dataset.barInfo;
+          };
+          barra.addEventListener('mouseenter', mostrarDetalle);
+          barra.addEventListener('click', mostrarDetalle);
+        });
+
+        contLeyenda.innerHTML = Array.from(coloresPorProducto.entries()).map(([nombre, color]) => `
+          <span class="chart-legend-item">
+            <span class="chart-legend-dot" style="background-color:${color};"></span>
+            <span>${escaparHtml(nombre)}</span>
+          </span>
+        `).join('');
       }
 
       /* --------------------------------------------------------------------
@@ -3102,19 +3661,29 @@
                       ${escaparHtml(infoEstado.textoAvance)}
                     </button>` : ''}
 
-                  <select class="select-control" data-cambiar-estado="${ped.id}" style="width:auto; padding:6px 10px; font-size:0.78rem;" aria-label="Cambiar estado del pedido">
-                    <option value="recibido" ${ped.estado === 'recibido' ? 'selected' : ''}>Recibido</option>
-                    <option value="en_preparacion" ${ped.estado === 'en_preparacion' ? 'selected' : ''}>En preparación</option>
-                    <option value="listo" ${ped.estado === 'listo' ? 'selected' : ''}>Listo para entregar</option>
-                    <option value="entregado" ${ped.estado === 'entregado' ? 'selected' : ''}>Entregado</option>
-                  </select>
+                  ${ped.estado === 'entregado' ? `
+                    <span class="estado-bloqueado-pill btn-grow" title="Los pedidos ya entregados no se pueden editar">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                      </svg>
+                      Entregado · No editable
+                    </span>
+                  ` : `
+                    <select class="select-control" data-cambiar-estado="${ped.id}" style="width:auto; padding:6px 10px; font-size:0.78rem;" aria-label="Cambiar estado del pedido">
+                      <option value="recibido" ${ped.estado === 'recibido' ? 'selected' : ''}>Recibido</option>
+                      <option value="en_preparacion" ${ped.estado === 'en_preparacion' ? 'selected' : ''}>En preparación</option>
+                      <option value="listo" ${ped.estado === 'listo' ? 'selected' : ''}>Listo para entregar</option>
+                      <option value="entregado" ${ped.estado === 'entregado' ? 'selected' : ''}>Entregado</option>
+                    </select>
 
-                  <button type="button" class="btn-icon" data-editar-pedido="${ped.id}" title="Editar pedido" aria-label="Editar pedido">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                    </svg>
-                  </button>
+                    <button type="button" class="btn-icon" data-editar-pedido="${ped.id}" title="Editar pedido" aria-label="Editar pedido">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                      </svg>
+                    </button>
+                  `}
 
                   <button type="button" class="btn-icon danger" data-borrar-pedido="${ped.id}" title="Eliminar pedido" aria-label="Eliminar pedido">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -3157,6 +3726,11 @@
       function actualizarEstadoPedido(pedidoId, nuevoEstado) {
         const ped = estado.pedidos.find((p) => p.id === pedidoId);
         if (!ped || ped.estado === nuevoEstado) return;
+        if (ped.estado === 'entregado') {
+          mostrarToast('Los pedidos ya entregados no se pueden editar.', 'alerta');
+          renderizarPedidos();
+          return;
+        }
         ped.estado = nuevoEstado;
         idPedidoAnimadoEstado = ped.id;
         guardarDatos();
@@ -3166,6 +3740,11 @@
 
       function abrirModalPedido(pedidoId = null) {
         const pedidoEdit = pedidoId ? estado.pedidos.find((p) => p.id === pedidoId) : null;
+
+        if (pedidoEdit && pedidoEdit.estado === 'entregado') {
+          mostrarToast('No se pueden editar pedidos ya entregados.', 'alerta');
+          return;
+        }
 
         if (estado.clientes.length === 0) {
           mostrarToast('Registra primero al menos un cliente.', 'alerta');
@@ -3177,6 +3756,10 @@
           cambiarVista('productos');
           return;
         }
+
+        const fechaHoy = obtenerFechaHoyISO();
+        const fechaMax = obtenerFechaSumandoDiasISO(5);
+        const valorFechaInicial = pedidoEdit ? pedidoEdit.fecha : fechaHoy;
 
         const primerConStock = estado.productos.find((p) => p.existencias > 0) || estado.productos[0];
         let lineas = pedidoEdit && pedidoEdit.items?.length
@@ -3197,9 +3780,9 @@
                 </div>
 
                 <div class="form-group" id="fg-ped-fecha">
-                  <label class="form-label" for="ped-fecha">Fecha *</label>
-                  <input type="date" class="input-control" id="ped-fecha" value="${pedidoEdit ? escaparHtml(pedidoEdit.fecha) : obtenerFechaHoyISO()}" />
-                  <span class="form-error">Selecciona una fecha válida.</span>
+                  <label class="form-label" for="ped-fecha">Fecha (hoy hasta +5 días) *</label>
+                  <input type="date" class="input-control" id="ped-fecha" min="${fechaHoy}" max="${fechaMax}" value="${escaparHtml(valorFechaInicial)}" />
+                  <span class="form-error">Solo se permite fecha desde hoy (${formatearFecha(fechaHoy)}) hasta ${formatearFecha(fechaMax)}.</span>
                 </div>
               </div>
 
@@ -3306,7 +3889,12 @@
               const notas = document.getElementById('ped-notas').value.trim();
 
               const okCli = validarGrupo('fg-ped-cliente', Boolean(clienteId));
-              const okFecha = validarGrupo('fg-ped-fecha', Boolean(fecha));
+              const fechaValidaRango = Boolean(fecha) && fecha >= fechaHoy && fecha <= fechaMax;
+              const okFecha = validarGrupo(
+                'fg-ped-fecha',
+                fechaValidaRango,
+                `No se permiten fechas pasadas ni mayores a 5 días (${formatearFecha(fechaHoy)} a ${formatearFecha(fechaMax)}).`
+              );
               if (!okCli || !okFecha) return;
 
               const requeridoPorProducto = {};
@@ -3626,8 +4214,124 @@
         });
       });
 
+      /* --------------------------------------------------------------------
+         13. MODO OSCURO PERSISTENTE Y SOPORTE PWA / OFFLINE
+         -------------------------------------------------------------------- */
+      let temaOscuro = false;
+      let eventoInstalacionPwa = null;
+
+      function aplicarTema(oscuro) {
+        temaOscuro = Boolean(oscuro);
+        document.body.classList.toggle('tema-oscuro', temaOscuro);
+
+        const switchConfig = document.getElementById('switch-modo-oscuro');
+        if (switchConfig) switchConfig.checked = temaOscuro;
+
+        const textoHeader = document.getElementById('texto-tema-header');
+        const iconoHeader = document.getElementById('icono-tema-header');
+        if (textoHeader && iconoHeader) {
+          textoHeader.textContent = temaOscuro ? 'Claro' : 'Oscuro';
+          iconoHeader.innerHTML = temaOscuro
+            ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+            : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        }
+
+        const metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) metaTheme.setAttribute('content', temaOscuro ? '#0B192C' : '#1E3A5F');
+      }
+
+      function cargarTema() {
+        try {
+          const guardado = localStorage.getItem(CLAVE_TEMA);
+          aplicarTema(guardado === 'oscuro');
+        } catch (err) {
+          aplicarTema(false);
+        }
+      }
+
+      function alternarTema(nuevoValor) {
+        const valor = typeof nuevoValor === 'boolean' ? nuevoValor : !temaOscuro;
+        aplicarTema(valor);
+        try {
+          localStorage.setItem(CLAVE_TEMA, valor ? 'oscuro' : 'claro');
+        } catch (err) { /* ignorar error de almacenamiento */ }
+      }
+
+      document.getElementById('btn-toggle-tema').addEventListener('click', () => alternarTema());
+      document.getElementById('switch-modo-oscuro').addEventListener('change', (e) => alternarTema(e.target.checked));
+
+      function actualizarEstadoConexion() {
+        const pill = document.getElementById('estado-conexion-pill');
+        if (!pill) return;
+        const enLinea = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
+        pill.textContent = enLinea ? 'En línea' : 'Sin conexión';
+        pill.className = `status-offline-pill ${enLinea ? 'online' : 'offline'}`;
+      }
+
+      window.addEventListener('online', () => {
+        actualizarEstadoConexion();
+        mostrarToast('Conexión restablecida.', 'exito');
+      });
+      window.addEventListener('offline', () => {
+        actualizarEstadoConexion();
+        mostrarToast('Modo sin conexión activo. Los datos locales siguen disponibles.', 'info');
+      });
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        eventoInstalacionPwa = e;
+        const txt = document.getElementById('texto-btn-pwa');
+        if (txt) txt.textContent = 'Instalar Manjar-Soft ahora';
+      });
+
+      window.addEventListener('appinstalled', () => {
+        eventoInstalacionPwa = null;
+        const estadoTxt = document.getElementById('pwa-estado-texto');
+        if (estadoTxt) estadoTxt.textContent = 'Aplicación instalada en este dispositivo.';
+        mostrarToast('Manjar-Soft instalada correctamente.', 'exito');
+      });
+
+      document.getElementById('btn-instalar-pwa').addEventListener('click', async () => {
+        if (eventoInstalacionPwa) {
+          eventoInstalacionPwa.prompt();
+          const resultado = await eventoInstalacionPwa.userChoice;
+          if (resultado.outcome === 'accepted') {
+            eventoInstalacionPwa = null;
+          }
+          return;
+        }
+        abrirModal({
+          titulo: 'Instalar como app en el móvil (PWA)',
+          htmlCuerpo: `
+            <div style="font-size:0.86rem; color:var(--gris-dato); display:flex; flex-direction:column; gap:10px;">
+              <p>Para instalar <strong>Manjar-Soft</strong> con su icono y acceso sin conexión:</p>
+              <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+                <li><strong>Android (Chrome / Edge):</strong> abre el menú <em>⋮</em> del navegador y toca <strong>"Instalar aplicación"</strong> o <strong>"Añadir a pantalla de inicio"</strong>.</li>
+                <li><strong>iPhone / iPad (Safari):</strong> toca el botón <strong>Compartir</strong> y selecciona <strong>"Añadir a pantalla de inicio"</strong>.</li>
+              </ul>
+              <p style="font-size:0.78rem; color:var(--gris-medio);">Nota: el Service Worker sin conexión requiere abrir la aplicación desde un servidor web (<code>https://</code> o <code>http://localhost</code>).</p>
+            </div>
+          `,
+          htmlPie: `<button type="button" class="btn btn-primary" id="btn-cerrar-pwa-info">Entendido</button>`,
+          alAbrir: () => {
+            document.getElementById('btn-cerrar-pwa-info').onclick = cerrarModal;
+          }
+        });
+      });
+
+      // Registro del Service Worker para funcionamiento offline
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(window.location?.protocol || '')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch((err) => {
+            console.warn('No se pudo registrar el Service Worker:', err);
+          });
+        });
+      }
+
       // Inicialización de la aplicación
+      cargarTema();
       cargarDatos();
+      actualizarEstadoConexion();
       renderizarTodo();
     })();
   </script>
